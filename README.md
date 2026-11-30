@@ -41,10 +41,10 @@ Motor local de descoberta, análise e integração de repositórios open-source 
 
 Integrantes do grupo:
 
-- Gabriel Gonzaga Correa Reis
-- Maria Clara Fernandes
 - Daniela Ferreira dos Santos
 - Eduardo Lucena Alves
+- Gabriel Gonzaga Correa Reis
+- Maria Clara Fernandes
 - Pedro Henrique Vieira
 
 Entregáveis da N2 neste repositório:
