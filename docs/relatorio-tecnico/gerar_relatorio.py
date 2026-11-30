@@ -480,8 +480,8 @@ def conteudo(bench: dict | None, rascunho: bool) -> list:
         P("Disciplina: Tecnologias Emergentes", "cab"),
         P("Professor: Allan da Silva Braga", "cab"),
         Spacer(1, 3),
-        P("Integrantes: Gabriel Gonzaga Correa Reis, Maria Clara Fernandes, "
-          "Daniela Ferreira dos Santos, Eduardo Lucena Alves e Pedro Henrique Vieira",
+        P("Integrantes: Daniela Ferreira dos Santos, Eduardo Lucena Alves, "
+          "Gabriel Gonzaga Correa Reis, Maria Clara Fernandes e Pedro Henrique Vieira",
           "cab"),
         Spacer(1, 4),
         P("RELATÓRIO TÉCNICO DE ENGENHARIA", "titulo"),
@@ -809,8 +809,8 @@ def main(argv=None) -> int:
         str(tmp), pagesize=A4, leftMargin=M_ESQ, rightMargin=M_DIR,
         topMargin=M_SUP, bottomMargin=M_INF,
         title="Relatório Técnico de Engenharia: NeuralRepo Scanner",
-        author="Gabriel Gonzaga Correa Reis, Maria Clara Fernandes, Daniela "
-               "Ferreira dos Santos, Eduardo Lucena Alves, Pedro Henrique Vieira",
+        author="Daniela Ferreira dos Santos, Eduardo Lucena Alves, Gabriel "
+               "Gonzaga Correa Reis, Maria Clara Fernandes, Pedro Henrique Vieira",
         subject="Tecnologias Emergentes, Faculdade SENAI Fatesg",
         lang="pt-BR",
     )
