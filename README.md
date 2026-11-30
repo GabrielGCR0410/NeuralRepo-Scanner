@@ -55,6 +55,10 @@ Entregáveis da N2 neste repositório:
 - roteiro para repetir a demonstração ao vivo, sem internet: [docs/demo-offline.md](docs/demo-offline.md);
 - instruções de configuração e execução: [Primeiros passos](#primeiros-passos) e [Docker](#docker).
 
+Vídeo da demonstração (2 min 32 s, sem voz, com legendas):
+
+https://github.com/user-attachments/assets/c3734df4-af53-4d08-a9e9-90163c44c90b
+
 ### Relatório técnico
 
 O Relatório Técnico de Engenharia está salvo em [`docs/relatorio-tecnico/relatorio-tecnico-neuralrepo-scanner.pdf`](docs/relatorio-tecnico/relatorio-tecnico-neuralrepo-scanner.pdf). Ele é gerado por `docs/relatorio-tecnico/gerar_relatorio.py` (a Figura 1 vem de `diagramas.py`), que lê os resultados do benchmark em `docs/benchmark-quantizacao/` e a análise do grupo em `docs/relatorio-tecnico/analise_do_benchmark.md`. Para gerá-lo de novo, siga as instruções no topo de `gerar_relatorio.py` (é preciso o pacote `reportlab`). Gere o PDF por último, no repositório que será entregue e depois do commit das demais mudanças, porque a referência ao repositório cita o commit atual (HEAD). Em seguida, faça um commit só com o PDF e envie os dois ao GitHub sem squash, para que o commit citado exista lá.
@@ -392,7 +396,7 @@ Sem internet, a análise por URL do GitHub ou do Hugging Face não consegue baix
 
 Offline, não use Processar Roadmaps nem o processamento de Radars (`POST /api/process_radars`, ou `STARTUP_SCAN_ENABLED=true`, que roda os dois no boot). Sem o GitHub e o Hugging Face, a resposta a cada pedido em aberto traz só o que houver no banco local; num clone novo, "Nenhuma sugestão encontrada". Essa resposta é gravada nos arquivos versionados do `Projetos_Demo`, e o pedido passa a ser dado como respondido. Se isso acontecer num ensaio, restaure os arquivos com `git restore Projetos_Demo`, na raiz do repositório. As buscas proativa e direcionada não gravam nada: offline, só voltam sem resultado.
 
-O vídeo da demonstração está em [docs/demo/demonstracao-neuralrepo-scanner.webm](docs/demo/demonstracao-neuralrepo-scanner.webm) (formato WebM, 4 MB; se o GitHub não o tocar na página, baixe o arquivo e abra no navegador). Ele mostra a aba Conexões no host local, uma análise real com o Llama 3.1 8B (Q4_K_M) neste computador, o painel de custo computacional e a saída do `scripts/verificar_modo_local.py --analisar`. Na análise por URL do vídeo, baixar os metadados do GitHub usa a internet e a inferência é local; o script de verificação roda a análise dele com a trava de rede ligada e registra zero conexões externas.
+O vídeo da demonstração está em [docs/demo/demonstracao-neuralrepo-scanner.webm](docs/demo/demonstracao-neuralrepo-scanner.webm) (formato WebM, 4 MB) e aparece com player na seção [Trabalho acadêmico](#trabalho-acadêmico), no começo deste README. Ele mostra a aba Conexões no host local, uma análise real com o Llama 3.1 8B (Q4_K_M) neste computador, o painel de custo computacional e a saída do `scripts/verificar_modo_local.py --analisar`. Na análise por URL do vídeo, baixar os metadados do GitHub usa a internet e a inferência é local; o script de verificação roda a análise dele com a trava de rede ligada e registra zero conexões externas.
 
 O roteiro para repetir a demonstração ao vivo, com a rede desligada, está em [docs/demo-offline.md](docs/demo-offline.md).
 
