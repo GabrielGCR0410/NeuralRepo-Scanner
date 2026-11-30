@@ -1,0 +1,9 @@
+{
+  "active_host": "<str>",
+  "active_model": "<str>",
+  "hosts": {
+    "local": "<bool>",
+    "remoto": "<bool>"
+  },
+  "timestamp": "<float>"
+}

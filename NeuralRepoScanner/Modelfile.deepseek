@@ -1,0 +1,7 @@
+# Troque pelo caminho do arquivo .gguf na sua máquina e registre com
+# ollama create <nome> -f Modelfile.deepseek
+FROM ./modelos/DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf
+
+PARAMETER temperature 0.1
+PARAMETER num_predict 4096
+PARAMETER num_ctx 8192

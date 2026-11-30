@@ -1,0 +1,7 @@
+# Troque pelo caminho do arquivo .gguf na sua máquina e registre com
+# ollama create <nome> -f Modelfile.llama3
+FROM ./modelos/Meta-Llama-3-8B-Instruct-Q6_K.gguf
+
+PARAMETER temperature 0.3
+PARAMETER num_predict 1024
+PARAMETER num_ctx 4096

@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+# Backups/variantes do .env também contêm chaves (ex.: .env.bak_*); só o
+# .env.example (sem segredos) é versionado.
+.env.*
+!.env.example
+# Configuração feita pela interface: tem a chave do OpenRouter e o endereço
+# dos hosts do usuário.
+configuracao_local.json
+.configuracao_local.*
+
+# Database
+repos.db
+
+# Mutation testing (Cosmic-Ray e mutmut) — Sprint 42.B/B2
+# Artefatos locais de execução; não versionar (sessões SQLite, configs geradas,
+# cache do mutmut 2.x e pasta de mutantes do mutmut 3.x).
+session_*.sqlite
+cosmic_ray_*.toml
+.mutmut-cache
+mutants/
+
+# Logs e saídas geradas
+*.log
+# Logs de startup do servidor (stdout/stderr capturados pelo launcher)
+_server_start*.log
+error_log.txt
+server_log.txt
+out.txt
+# Relatórios e saídas de execução (bandit, pytest, csv_to_html.py)
+bandit_report*.txt
+pytest_*out*.txt
+analise_seguranca_repositorios.html
+# Saídas do validar_reversa.bat (o history_result.json é o histórico inteiro)
+server_log_validacao.txt
+diagnose_result.json
+history_result.json
+task_result.json
+# Capturas e logs dos testes de ponta a ponta (mostram o histórico do usuário)
+Artefatos_de_Teste/
+# Saídas de sondagens antigas de desofuscação e de modelos: gravavam o caminho
+# local e o endereço do host. Os scripts que as geravam saíram do repositório.
+_humanify_probe_*.out.js
+_humanify_probe_*.err.txt
+_humanify_probe_*.result.txt
+_humanify_smoke.out.js
+_humanify_smoke.err.txt
+_probe_ab_*.txt
+_wakaru_index.err.txt
+
+# Caches do validador e do benchmark de skills (clones de terceiros e o
+# evaluations.json com o histórico de avaliações)
+_validator_cache/
+_benchmark_cache/
+
+# Volume do Docker com a configuração da aba Conexões (README, seção Docker)
+conexoes_docker/
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db

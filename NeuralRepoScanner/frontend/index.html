@@ -1,0 +1,1072 @@
+<!-- Declaração do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<!-- Início do documento HTML com idioma definido como Português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho do documento contendo metadados e recursos externos -->
+
+<head>
+    <!-- Definição da codificação de caracteres UTF-8 para suporte a acentos -->
+    <meta charset="UTF-8">
+    <!-- Configuração de responsividade para dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da página exibido na aba do navegador -->
+    <title>NeuralRepo Scanner | Análise Local de Repositórios e Skills</title>
+    <!-- Descrição SEO da aplicação para motores de busca (uma linha p/ parsers simples) -->
+    <meta name="description" content="Análise cognitiva local de segurança e aplicabilidade de repositórios GitHub e Skills de IA.">
+    <!-- Open Graph (preview ao compartilhar; app local, mas mantém o markup completo) -->
+    <meta property="og:title" content="NeuralRepo Scanner">
+    <meta property="og:description" content="Análise cognitiva local de segurança e aplicabilidade de repositórios GitHub e Skills de IA.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico">
+    <!-- M-26: bibliotecas e fonte servidas pelo próprio servidor (frontend/vendor/),
+         nas mesmas versões que antes vinham de unpkg, jsdelivr e Google Fonts.
+         A página não faz requisição para fora da máquina e funciona sem internet. -->
+    <link rel="stylesheet" href="vendor/inter.css">
+    <!-- Ícones Feather -->
+    <script src="vendor/feather-icons-4.29.2/feather.min.js"></script>
+    <!-- Link para o arquivo de estilos CSS com parâmetro de versão para evitar cache -->
+    <link rel="stylesheet" href="style.css?v=23">
+    <!-- Mermaid.js: diagramas de arquitetura -->
+    <script src="vendor/mermaid-10.9.1/mermaid.min.js"></script>
+    <!-- Marked.js: Markdown dos artefatos Reversa -->
+    <script src="vendor/marked-9.1.6/marked.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // L-2 (ultrareview): securityLevel:'strict' + startOnLoad:false (defesa-em-profundidade).
+            // Render in-browser de C4/ERD/Blueprint de repo hostil passa pelo sanitizador do Mermaid.
+            // Diagramas são renderizados explicitamente via mermaid.run() em script_v4.js (não dependem de startOnLoad).
+            // Etapa 3 (frontend#8): guarda mantida caso o arquivo local falte.
+            if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
+        });
+    </script>
+    <!-- Fim do cabeçalho -->
+</head>
+<!-- Corpo principal do documento -->
+
+<body>
+    <!-- Container para os elementos visuais de fundo (esferas brilhantes) -->
+    <div class="background-orbs">
+        <!-- Esfera de fundo número 1 com animação suave -->
+        <div class="orb orb-1"></div>
+        <!-- Esfera de fundo número 2 com animação suave -->
+        <div class="orb orb-2"></div>
+        <!-- Esfera de fundo número 3 com animação suave -->
+        <div class="orb orb-3"></div>
+        <!-- Fechamento do container de fundo -->
+    </div>
+
+    <!-- Container principal que centraliza todo o conteúdo da aplicação -->
+    <div class="container">
+        <!-- Cabeçalho da aplicação contendo logo e subtítulo -->
+        <header>
+            <!-- Sprint 41: controles de servidor no canto superior direito.
+                 Discreto, fora do fluxo principal — só aparece quando o
+                 usuário procura. Confirmação dupla via window.confirm. -->
+            <div class="system-controls" title="Controle do servidor local">
+                <!-- Sprint 41.D: badge mostrando tasks ativas (clicável abre detalhes) -->
+                <button id="activeTasksBadge" class="system-btn tasks hidden" type="button"
+                        title="Tasks ativas no servidor — clique para detalhes">
+                    <i data-feather="activity"></i>
+                    <span id="activeTasksCount">0</span>
+                </button>
+                <button id="restartServerBtn" class="system-btn restart" type="button"
+                        title="Reiniciar o servidor (libera VRAM do Ollama e relê .env)">
+                    <i data-feather="refresh-cw"></i>
+                </button>
+                <button id="shutdownServerBtn" class="system-btn shutdown" type="button"
+                        title="Desligar o servidor (libera VRAM do Ollama)">
+                    <i data-feather="power"></i>
+                </button>
+            </div>
+            <!-- Área do logotipo -->
+            <div class="logo-area">
+                <!-- Ícone de escudo da biblioteca Feather -->
+                <i data-feather="shield" class="logo-icon"></i>
+                <!-- Nome principal da aplicação -->
+                <h1>NeuralRepo Scanner</h1>
+                <!-- Fechamento da área do logo -->
+            </div>
+            <!-- Descrição curta explicando o propósito local da ferramenta -->
+            <p class="subtitle">Análise de segurança e aplicabilidade de repositórios e Skills de IA com
+                <strong>inferência local</strong>, cruzando com seus projetos em <code>PROJECTS_PATH</code> (padrão: <code>Projetos_Demo</code>).</p>
+            <!-- Fechamento do header -->
+        </header>
+
+        <!-- ════════ Navegação por Abas (Tabs) ════════ -->
+        <!-- Barra de navegação contendo os botões das abas -->
+        <nav class="tabs-nav">
+            <!-- Botão da aba de Nova Análise, ativo por padrão -->
+            <button class="tab-btn active" data-tab="analyzeTab" id="tabBtnAnalyze">
+                <!-- Ícone de busca para a aba de análise -->
+                <i data-feather="search"></i> Nova Análise
+                <!-- Fechamento do botão -->
+            </button>
+            <!-- Botão da aba de Histórico -->
+            <button class="tab-btn" data-tab="historyTab" id="tabBtnHistory">
+                <!-- Ícone de banco de dados para o histórico -->
+                <i data-feather="database"></i> Histórico <span id="historyCount" class="badge-count">0</span>
+                <!-- Fechamento do botão -->
+            </button>
+            <!-- Botão da aba de Skills de IA -->
+            <button class="tab-btn" data-tab="skillsTab" id="tabBtnSkills">
+                <!-- Ícone de raio para as skills -->
+                <i data-feather="zap"></i> Skills <span id="skillsCount" class="badge-count">0</span>
+                <!-- Fechamento do botão -->
+            </button>
+            <!-- Sprint 25 (Bloco 2): tab nova "Busca" — regex cross-repo sobre todos os Blueprints -->
+            <button class="tab-btn" data-tab="searchTab" id="tabBtnSearch">
+                <i data-feather="search"></i> Busca
+            </button>
+            <!-- Sprint 34.A: tab nova "LLM" — painel de providers + estatísticas + circuit-breaker -->
+            <button class="tab-btn" data-tab="llmTab" id="tabBtnLlm">
+                <i data-feather="cpu"></i> LLM
+            </button>
+            <!-- Aba Conexões: hosts Ollama remotos e chaves do OpenRouter salvos nesta máquina -->
+            <button class="tab-btn" data-tab="conexoesTab" id="tabBtnConexoes">
+                <i data-feather="link"></i> Conexões
+            </button>
+            <!-- Sprint 58: tab nova "Capacidades" — validar repo (dinâmico) + benchmark A/B de ruleset -->
+            <button class="tab-btn" data-tab="capacidadesTab" id="tabBtnCapacidades">
+                <i data-feather="check-circle"></i> Capacidades
+            </button>
+            <!-- Fechamento da navegação -->
+        </nav>
+
+        <!-- Área principal onde o conteúdo das abas é exibido -->
+        <main>
+            <!-- ════════ CONTEÚDO DA ABA: Nova Análise ════════ -->
+            <!-- Seção de análise de repositório, ativa por padrão -->
+            <section id="analyzeTab" class="tab-content active">
+                <!-- Painel: custo computacional no dispositivo. Mede o que a inferência
+                     local custa à máquina (RAM/VRAM, tokens/s) e a quem usa (impacto).
+                     Dados de GET /api/device/metrics, consultado só com esta aba aberta e
+                     a página visível; a latência da API e os travamentos do navegador são
+                     medidos no próprio cliente (script_v4.js, initDevicePanel). -->
+                <section id="devicePanel" class="device-panel glass-panel" aria-labelledby="devicePanelTitle">
+                    <div class="device-panel-header">
+                        <div class="toolbar-info">
+                            <i data-feather="activity"></i>
+                            <h2 id="devicePanelTitle" class="device-panel-title">Custo computacional no dispositivo</h2>
+                        </div>
+                        <div class="device-panel-actions">
+                            <span id="deviceLive" class="device-live hidden"></span>
+                            <span id="deviceUpdated" class="device-updated">Coletando...</span>
+                            <button id="deviceDetailsBtn" class="device-details-btn" type="button"
+                                aria-expanded="false" aria-controls="deviceDetails">
+                                <span>Detalhes</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="device-kpis">
+                        <div class="device-kpi" id="deviceKpiRam">
+                            <div class="device-kpi-label">RAM do sistema</div>
+                            <div class="device-kpi-value" data-campo="valor">—</div>
+                            <div class="device-meter hidden" data-campo="medidor"><span></span></div>
+                            <div class="device-kpi-sub" data-campo="sub"></div>
+                        </div>
+                        <div class="device-kpi" id="deviceKpiVram">
+                            <div class="device-kpi-label">VRAM dos modelos</div>
+                            <div class="device-kpi-value" data-campo="valor">—</div>
+                            <div class="device-meter hidden" data-campo="medidor"><span></span></div>
+                            <div class="device-kpi-sub" data-campo="sub"></div>
+                        </div>
+                        <div class="device-kpi" id="deviceKpiGen">
+                            <div class="device-kpi-label">Velocidade de geração</div>
+                            <div class="device-kpi-value" data-campo="valor">—</div>
+                            <div class="device-spark" data-campo="spark"></div>
+                            <div class="device-kpi-sub" data-campo="sub"></div>
+                        </div>
+                        <div class="device-kpi" id="deviceKpiImpact">
+                            <div class="device-kpi-label">Impacto na experiência</div>
+                            <div class="device-kpi-value" data-campo="valor">—</div>
+                            <div class="device-kpi-sub" data-campo="sub"></div>
+                        </div>
+                    </div>
+                    <div id="deviceDetails" class="device-details hidden">
+                        <div class="device-section">
+                            <h3>Por que este nível</h3>
+                            <ul id="deviceReasons" class="device-reasons"></ul>
+                        </div>
+                        <div class="device-section">
+                            <h3>Processador e interface</h3>
+                            <dl id="deviceSystem" class="device-facts"></dl>
+                        </div>
+                        <div class="device-section">
+                            <h3>Modelos carregados</h3>
+                            <div id="deviceModels" class="device-table-wrap"></div>
+                        </div>
+                        <div class="device-section">
+                            <h3>Últimas gerações</h3>
+                            <div id="deviceHistory" class="device-table-wrap"></div>
+                        </div>
+                        <p class="device-note">
+                            Tokens/s e tempos vêm dos contadores do próprio Ollama. RAM e CPU são
+                            desta máquina (a do servidor); a VRAM é a que cada modelo ocupa no
+                            host Ollama. A latência da API e os travamentos são medidos neste
+                            navegador. O histórico fica em memória e zera quando o servidor reinicia.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Painel de busca com efeito de vidro (glassmorphism) -->
+                <div class="search-box glass-panel">
+                    <!-- Wrapper para o input de URL -->
+                    <div class="input-wrapper">
+                        <!-- Ícone de link dentro do campo de input -->
+                        <i data-feather="link" class="input-icon"></i>
+                        <!-- Campo de entrada para a URL do repositório -->
+                        <input type="url" id="repoUrl" placeholder="Cole a URL do repositório (GitHub, GitLab, Bitbucket ou Hugging Face)..." required
+                            autocomplete="off">
+                        <!-- Fechamento do wrapper -->
+                    </div>
+                    <!-- Botão para disparar a análise do repositório -->
+                    <button id="analyzeBtn" class="primary-btn">
+                        <!-- Texto do botão -->
+                        <span>Analisar</span>
+                        <!-- Ícone de CPU indicando processamento de IA -->
+                        <i data-feather="cpu"></i>
+                        <!-- Fechamento do botão -->
+                    </button>
+                    <!-- Fechamento do painel de busca -->
+                </div>
+
+                <!-- Sprint 25 (Bloco 1): toggle opt-in para Engenharia Reversa completa.
+                     Por default, /api/analyze faz análise rápida (~1-2 min).
+                     Marque para gerar Blueprint completo (15-30 min). -->
+                <div class="reversa-toggle-wrapper">
+                    <label class="reversa-toggle" for="withReversaToggle">
+                        <input type="checkbox" id="withReversaToggle" />
+                        <span class="reversa-toggle-track">
+                            <span class="reversa-toggle-thumb"></span>
+                        </span>
+                        <span class="reversa-toggle-label">
+                            <i data-feather="cpu"></i>
+                            <strong>Gerar Engenharia Reversa completa</strong>
+                            <small>Pipeline com 7+ fases LLM → Blueprint, C4, ERD, SDD, knowledge graph. <em>Pode levar 15-30 min em hardware local.</em></small>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Divisor visual com texto "OU" -->
+                <div class="divider-or"><span>OU</span></div>
+
+                <!-- Zona de Upload de arquivos -->
+                <!-- Painel interativo para arraste ou seleção de arquivos locais -->
+                <div class="upload-zone glass-panel" id="uploadZone">
+                    <!-- Ícone de nuvem com seta para cima -->
+                    <i data-feather="upload-cloud" class="upload-icon"></i>
+                    <!-- Título de instrução para o upload -->
+                    <p class="upload-title">Arraste um arquivo aqui ou clique para selecionar</p>
+                    <!-- Dica sobre os formatos de arquivos aceitos -->
+                    <p class="upload-hint">Formatos aceitos: <strong>.txt</strong>, <strong>.pdf</strong>,
+                        <strong>.docx</strong></p>
+                    <!-- Informação sobre a detecção automática de links e blocos de código -->
+                    <p class="upload-hint">Links de repositórios GitHub e Skills de IA serão detectados automaticamente.
+                    </p>
+                    <!-- Input de arquivo oculto disparado pelo clique na zona de upload -->
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.docx,.doc" hidden>
+                    <!-- Fechamento da zona de upload -->
+                </div>
+
+                <!-- Divisor visual com texto "OU" -->
+                <div class="divider-or"><span>OU</span></div>
+
+                <!-- ════════ Engenharia Reversa de Programa Local (Sprint 47 — v1.1) ════════ -->
+                <!-- Campo de caminho + botão para varrer a pasta de instalação de um
+                     programa qualquer no computador e gerar a documentação completa.
+                     Dispara POST /api/reversa/scan_local; se a pasta estiver fora do
+                     sandbox, oferece autorizar via POST /api/reversa/authorize_path. -->
+                <div class="search-box glass-panel" id="localReversaPanel">
+                    <div class="toolbar-info">
+                        <i data-feather="hard-drive"></i>
+                        <span>Engenharia Reversa de Programa Local</span>
+                    </div>
+                    <p class="section-subtitle">Cole o caminho da pasta de instalação de um
+                        programa (Electron, .NET, Java, Python ou binário nativo). Roda o
+                        pipeline <strong>completo</strong> (~15-30 min em modelos locais) e gera
+                        Blueprint + plano de reconstrução.</p>
+                    <div class="input-wrapper">
+                        <i data-feather="folder" class="input-icon"></i>
+                        <input type="text" id="localPathInput"
+                            placeholder="C:\Program Files\MeuApp" autocomplete="off">
+                    </div>
+                    <button id="localScanBtn" class="primary-btn discovery-btn full-width-btn">
+                        <span>Analisar programa local</span>
+                        <i data-feather="cpu"></i>
+                    </button>
+                    <!-- Área de status/progresso preenchida via JS durante o polling -->
+                    <div id="localScanStatus" class="micro-text" style="margin-top: 10px;"></div>
+                </div>
+
+                <!-- Seletor de programas instalados: lista os programas da máquina
+                     (registro do Windows, via GET /api/reversa/installed_programs) e
+                     dispara a Eng. Reversa clicando — reusa o fluxo de #localScanBtn
+                     (scan_local + authorize_path). Sem precisar digitar o caminho. -->
+                <div class="glass-panel installed-programs-panel" id="installedProgramsPanel">
+                    <div class="toolbar-info">
+                        <i data-feather="list"></i>
+                        <span>Ou escolha um programa instalado</span>
+                    </div>
+                    <p class="section-subtitle">Liste os programas instalados no computador
+                        e clique em um para fazer a Engenharia Reversa — sem digitar caminho.
+                        O tipo (Electron/.NET/Java/Nativo/Python) é um palpite rápido; a
+                        classificação final acontece na análise.</p>
+                    <button id="loadProgramsBtn" class="primary-btn discovery-btn full-width-btn">
+                        <span>Listar programas instalados</span>
+                        <i data-feather="refresh-cw"></i>
+                    </button>
+                    <div class="input-wrapper" id="programsFilterWrapper" style="display:none; margin-top:12px;">
+                        <i data-feather="search" class="input-icon"></i>
+                        <input type="text" id="programsFilterInput"
+                            placeholder="Filtrar por nome ou fabricante..." autocomplete="off">
+                    </div>
+                    <div id="installedProgramsStatus" class="micro-text" style="margin-top:10px;"></div>
+                    <ul id="installedProgramsList" class="programs-list" style="display:none;"></ul>
+                </div>
+
+                <!-- Divisor visual com texto "OU" -->
+                <div class="divider-or"><span>OU</span></div>
+
+                <!-- Varredura de Projetos Locais -->
+                <div class="search-box glass-panel project-scanner-box">
+                    <div class="input-wrapper">
+                        <i data-feather="folder" class="input-icon"></i>
+                        <select id="projectSelect" class="project-select">
+                            <option value="" disabled selected>Carregando projetos...</option>
+                        </select>
+                    </div>
+                    <button id="scanProjectBtn" class="primary-btn">
+                        <span>Escanear Projeto</span>
+                        <i data-feather="search"></i>
+                    </button>
+                </div>
+
+                <div class="divider-or"><span>OU</span></div>
+
+                <!-- Descoberta Proativa na Web -->
+                <div class="search-box glass-panel discovery-box">
+                    <div class="toolbar-info">
+                        <i data-feather="globe"></i>
+                        <span>Busca Proativa: Descobrir novos repositórios</span>
+                    </div>
+                    <div class="discovery-filters">
+                        <select id="filterLanguage" class="filter-select">
+                            <option value="">Qualquer linguagem</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                            <option value="java">Java</option>
+                            <option value="csharp">C#</option>
+                            <option value="cpp">C++</option>
+                            <option value="shell">Shell</option>
+                        </select>
+                        <input id="filterMinStars" type="number" min="0" placeholder="Stars mínimas"
+                            class="filter-input" value="0" />
+                        <input id="filterTema" type="text" placeholder="Tema (ex: RAG, agentes, embeddings...)"
+                            class="filter-input filter-tema" />
+                    </div>
+                    <button id="proactiveSearchBtn" class="primary-btn discovery-btn">
+                        <span>Descobrir Sugestões</span>
+                        <i data-feather="compass"></i>
+                    </button>
+                </div>
+
+                <!-- Resultados da Descoberta Proativa -->
+                <div id="discoveryResults" class="file-results glass-panel hidden">
+                    <div class="file-results-header">
+                        <div class="file-results-title"><i data-feather="star"></i>
+                            <h3>Sugestões Encontradas</h3>
+                        </div>
+                        <button class="close-btn" id="closeDiscoveryResults"><i data-feather="x"></i></button>
+                    </div>
+                    <div id="discoveryResultsBody" class="discovery-results-grid"></div>
+                    <p class="micro-text" style="padding: 10px; opacity: 0.7;">* Sugestões baseadas no contexto da
+                        pasta de projetos (PROJECTS_PATH). Clique em analisar para uma verificação completa.</p>
+                </div>
+
+                <!-- Busca Direcionada -->
+                <div class="search-box glass-panel discovery-box" id="directedSearchPanel">
+                    <div class="toolbar-info">
+                        <i data-feather="target"></i>
+                        <span>Busca Direcionada: encontre o que você precisa para um projeto específico</span>
+                    </div>
+                    <p class="section-subtitle">Descreva o que precisa e selecione o projeto — a IA gera queries
+                        contextualizadas e busca repositórios que complementam o que você já tem.</p>
+                    <div class="directed-search-fields">
+                        <div class="field-group">
+                            <label for="searchDescricao">O que você precisa?</label>
+                            <textarea id="searchDescricao" class="search-textarea"
+                                placeholder="Ex: Uma biblioteca para processar PDFs e extrair texto estruturado..."
+                                rows="3"></textarea>
+                        </div>
+                        <div class="field-group">
+                            <label for="searchProjeto">Para qual projeto?</label>
+                            <select id="searchProjeto" class="filter-select">
+                                <option value="">Contexto geral (todos os projetos)</option>
+                            </select>
+                        </div>
+                        <div class="filter-row">
+                            <div class="filter-group-ds">
+                                <label>Linguagem</label>
+                                <select id="dsFilterLanguage" class="filter-select">
+                                    <option value="">Qualquer</option>
+                                    <option value="python">Python</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="typescript">TypeScript</option>
+                                    <option value="rust">Rust</option>
+                                    <option value="go">Go</option>
+                                </select>
+                            </div>
+                            <div class="filter-group-ds">
+                                <label>Stars mínimas</label>
+                                <input type="number" id="dsFilterMinStars" class="filter-input" placeholder="0" min="0"
+                                    value="0">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="directedSearchBtn" class="primary-btn discovery-btn full-width-btn">
+                        <span>Buscar Repositórios</span>
+                        <i data-feather="search"></i>
+                    </button>
+                </div>
+
+                <div class="divider-or"><span>OU</span></div>
+
+                <!-- Orquestrador de Roadmaps -->
+                <div class="search-box glass-panel roadmap-box">
+                    <div class="toolbar-info">
+                        <i data-feather="map"></i>
+                        <span>Orquestrador de Roadmaps: Resolver Necessidades de Projetos</span>
+                    </div>
+                    <p class="section-subtitle">Varre todos os arquivos <code>Roadmap_de_Necessidades.md</code> em
+                        <code>PROJECTS_PATH</code> e injeta sugestões de IA para desafios em aberto.</p>
+                    <button id="processRoadmapsBtn" class="primary-btn discovery-btn full-width-btn">
+                        <span>Processar Roadmaps</span>
+                        <i data-feather="terminal"></i>
+                    </button>
+
+                    <div class="divider-or" style="margin: 10px 0;"><span>OU</span></div>
+
+                    <div class="toolbar-info">
+                        <i data-feather="zap"></i>
+                        <span>Análise Proativa: Sugerir Melhorias</span>
+                    </div>
+                    <p class="section-subtitle">O Verificador analisa seus <strong>Blueprints</strong> e códigos para
+                        sugerir tecnologias auditadas que agreguem valor ao projeto.</p>
+                    <button id="proactivePushBtn" class="secondary-btn discovery-btn full-width-btn">
+                        <span>Fazer Sugestões</span>
+                        <i data-feather="zap"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- Resultados da Busca Direcionada -->
+                <div id="directedResults" class="file-results glass-panel hidden">
+                    <div class="file-results-header">
+                        <div class="file-results-title"><i data-feather="target"></i>
+                            <h3>Repositórios Encontrados</h3>
+                        </div>
+                        <button class="close-btn" id="closeDirectedResults"><i data-feather="x"></i></button>
+                    </div>
+                    <div id="directedResultsBody" class="discovery-results-grid"></div>
+                </div>
+
+                <!-- Resultados de análise de arquivos enviados -->
+                <!-- Painel oculto que exibe os itens encontrados em uploads ou varreduras -->
+                <div id="fileResults" class="file-results glass-panel hidden">
+                    <!-- Cabeçalho do painel de resultados de arquivo -->
+                    <div class="file-results-header">
+                        <!-- Título dinâmico do painel -->
+                        <div class="file-results-title"><i data-feather="file-text"></i>
+                            <h3 id="fileResultsTitle">Resultados</h3>
+                        </div>
+                        <!-- Botão para fechar o painel de resultados -->
+                        <button class="close-btn" id="closeFileResults"><i data-feather="x"></i></button>
+                        <!-- Fechamento do cabeçalho -->
+                    </div>
+                    <!-- Corpo do painel preenchido proceduralmente com os itens analisados -->
+                    <div id="fileResultsBody" class="file-results-body"></div>
+                    <!-- Fechamento do painel de resultados -->
+                </div>
+
+                <!-- Estado de Carregamento (Barra de Progresso) -->
+                <!-- Container exibido durante operações demoradas no backend -->
+                <div id="loadingState" class="loading-container hidden glass-panel">
+                    <div class="progress-wrapper">
+                        <!-- Container estático da barra (fundo) -->
+                        <div class="progress-bar-container">
+                            <!-- Barra de preenchimento dinâmica colorida -->
+                            <div id="progressBar" class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <!-- Informações estatísticas do progresso -->
+                        <div class="progress-stats">
+                            <span id="progressPercent" class="progress-stat-value">0%</span>
+                            <span id="progressETA" class="progress-stat-eta">ETA: Calculando...</span>
+                        </div>
+                    </div>
+                    <!-- Texto informativo explicativo atualizado via JS -->
+                    <p class="loading-text" id="loadingText">Iniciando análise...</p>
+
+                    <!-- Sprint 29: badge ao vivo do LLM em uso. Aparece quando
+                         o polling /api/status/{task_id} retorna `llm_info` -->
+                    <div id="llmLiveBadge" class="llm-live-badge hidden">
+                        <i data-feather="cpu" style="width:14px;height:14px;"></i>
+                        <span class="llm-live-provider"></span>
+                        <span class="llm-live-sep">/</span>
+                        <span class="llm-live-model"></span>
+                        <span class="llm-live-host"></span>
+                    </div>
+                </div>
+
+                <!-- Dashboard de Resultados Detalhados -->
+                <!-- Exibe os detalhes da análise cognitiva de um único repositório -->
+                <div id="resultDashboard" class="dashboard hidden">
+                    <!-- Cabeçalho do dashboard com nome e nível de risco -->
+                    <div class="dashboard-header glass-panel">
+                        <!-- Área do título do repositório -->
+                        <div class="repo-title">
+                            <!-- Ícone de pacote -->
+                            <i data-feather="package" class="large-icon"></i>
+                            <!-- Nome do repositório preenchido via JS -->
+                            <h2 id="rRepoName">Nome</h2>
+                            <!-- Fechamento da área do título -->
+                        </div>
+                        <!-- Badge de nível de risco com cor dinâmica -->
+                        <div id="rRiskBadge" class="risk-badge badge-medium">Risco</div>
+                        <!-- Fechamento do cabeçalho -->
+                    </div>
+                    <!-- Grade de cartões de informação do dashboard -->
+                    <div class="dashboard-grid">
+                        <!-- Coluna da esquerda do grid -->
+                        <div class="col-left">
+                            <!-- Card: Descrição simplificada -->
+                            <div class="card glass-panel fade-in-up delay-1">
+                                <!-- Cabeçalho do card com ícone de info -->
+                                <div class="card-header"><i data-feather="info"></i>
+                                    <h3>Propósito Principal</h3>
+                                </div>
+                                <!-- Corpo do card com o texto da descrição -->
+                                <div class="card-body">
+                                    <p id="rDescription">...</p>
+                                </div>
+                                <!-- Fechamento do card -->
+                            </div>
+                            <!-- Card: Segurança e integridade -->
+                            <div class="card glass-panel fade-in-up delay-2">
+                                <!-- Cabeçalho do card com ícone de cadeado -->
+                                <div class="card-header"><i data-feather="lock"></i>
+                                    <h3>Análise de Segurança</h3>
+                                </div>
+                                <!-- Corpo do card contendo o status de segurança -->
+                                <div class="card-body">
+                                    <!-- Bloco de status "Sim/Não" -->
+                                    <div class="safe-status">
+                                        <!-- Pergunta de segurança -->
+                                        <span class="label">Seguro para Implementação?</span>
+                                        <!-- Resposta visual do LLM -->
+                                        <span id="rIsSafe" class="value status-yes">Sim</span>
+                                        <!-- Fechamento do bloco -->
+                                    </div>
+                                    <!-- Divisor de conteúdo -->
+                                    <div class="separator"></div>
+                                    <!-- Subtítulo para observações -->
+                                    <h4>Observações Detalhadas:</h4>
+                                    <!-- Texto expandido com observações técnicas de segurança -->
+                                    <p id="rSecurityObs">...</p>
+                                    <!-- Fechamento da card-body -->
+                                </div>
+                                <!-- Fechamento do card -->
+                            </div>
+                            <!-- Fechamento da coluna esquerda -->
+                        </div>
+                        <!-- Coluna da direita do grid -->
+                        <div class="col-right">
+                            <!-- Card: Aplicabilidade contextual (Uso de IA para cruzar dados locais) -->
+                            <div class="card glass-panel highlight-card fade-in-up delay-3">
+                                <!-- Cabeçalho destacado com ícone de merge -->
+                                <div class="card-header"><i data-feather="git-merge" class="highlight-icon"></i>
+                                    <h3>Aplicabilidade aos Projetos</h3>
+                                </div>
+                                <!-- Texto descrevendo como o repositório ajuda nos projetos atuais do usuário -->
+                                <div class="card-body">
+                                    <p id="rApplicability">...</p>
+                                </div>
+                                <!-- Fechamento do card -->
+                            </div>
+                            <!-- Card de Alerta: Cuidados na implementação -->
+                            <div class="card glass-panel fade-in-up delay-4 alert-card">
+                                <!-- Cabeçalho de alerta com ícone de triângulo -->
+                                <div class="card-header"><i data-feather="alert-triangle"></i>
+                                    <h3>Cuidados na Implementação</h3>
+                                </div>
+                                <!-- Orientações sobre bibliotecas problemáticas ou configurações de risco -->
+                                <div class="card-body">
+                                    <p id="rCare">...</p>
+                                </div>
+                                <!-- Fechamento do card -->
+                            </div>
+                            <!-- Fechamento da coluna direita -->
+                        </div>
+                        <!-- Fechamento da grade do dashboard -->
+                    </div>
+                    <!-- Fechamento do dashboard de resultados -->
+                </div>
+                <!-- Fechamento da seção de análise -->
+            </section>
+
+            <!-- ════════ CONTEÚDO DA ABA: Histórico ════════ -->
+            <!-- Listagem de análises passadas armazenadas no DB local -->
+            <section id="historyTab" class="tab-content">
+                <!-- Barra de ferramentas do histórico -->
+                <div class="history-toolbar glass-panel">
+                    <!-- Informação textual -->
+                    <div class="toolbar-info"><i data-feather="archive"></i><span>Repositórios analisados salvos
+                            localmente</span></div>
+                    <!-- Botão para disparar reavaliação em massa de todos os itens salvos -->
+                    <button id="updateAllBtn" class="action-btn update-btn"><i
+                            data-feather="refresh-cw"></i><span>Reavaliar todos</span></button>
+                    <!-- Fechamento da toolbar -->
+                </div>
+
+                <!-- Barra de Busca de Histórico -->
+                <div class="search-filters-bar glass-panel" style="margin-top: 15px; margin-bottom: 20px;">
+                    <div class="input-wrapper" style="margin-bottom: 10px; width: 100%;">
+                        <i data-feather="search" class="input-icon"></i>
+                        <input type="text" id="historySearchInput"
+                            placeholder="Buscar repositório por nome, descrição ou URL..." class="filter-input"
+                            style="width: 100%;">
+                    </div>
+                    <div class="dynamic-filters" id="historyDynamicFilters"
+                        style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <!-- Selects serão injetados proceduralmente via JS -->
+                    </div>
+                </div>
+
+                <!-- Sprint 25 (Bloco 3): pills de filtro por fonte com contagem -->
+                <div id="historyFontePills" class="history-filter-row">
+                    <!-- Injetado via JS: Todas | GitHub (N) | Hugging Face (N) | Local (N) -->
+                </div>
+                <!-- Loader específico para atualizações em lote -->
+                <div id="updateLoading" class="loading-container hidden">
+                    <div class="loader">
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                    </div>
+                    <p class="loading-text">Reavaliando repositórios em lote...</p>
+                    <!-- Fechamento do loader de atualização -->
+                </div>
+                <!-- Lista onde os cards de histórico serão injetados pelo JS -->
+                <div id="historyList" class="history-list">
+                    <!-- Estado vazio exibido quando não há dados no banco -->
+                    <div class="empty-state" id="emptyHistory"><i data-feather="inbox" class="empty-icon"></i>
+                        <p>Nenhum repositório analisado ainda.</p><span class="micro-text">Vá para "Nova Análise" e
+                            envie um link do GitHub.</span>
+                    </div>
+                    <!-- Estado vazio exibido quando a busca não retorna resultados -->
+                    <div class="empty-state hidden" id="emptyHistorySearch">
+                        <i data-feather="search" class="empty-icon"></i>
+                        <p>Nenhuma correspondência no histórico.</p>
+                        <span class="micro-text">Seus filtros não encontraram nenhum repositório auditado
+                            correspondente.</span>
+                        <button id="btnNewSearchHistory" class="primary-btn discovery-btn" style="margin-top: 15px;">
+                            <span>Iniciar Nova Busca</span>
+                            <i data-feather="arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Fechamento da lista -->
+                </div>
+
+                <!-- Sprint 25 (Bloco 4): paginação visual quando >itensPorPagina -->
+                <div id="historyPaginationBar" class="history-pagination hidden">
+                    <button id="historyPrevBtn" disabled>← Anterior</button>
+                    <span id="historyPageInfo">[1-50 de 0]</span>
+                    <button id="historyNextBtn" disabled>Próximo →</button>
+                    <span style="margin-left:14px;color:rgba(255,255,255,0.5);font-size:12px;">Itens por página:</span>
+                    <select id="historyPageSize">
+                        <option value="25">25</option>
+                        <option value="50" selected>50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <!-- Fechamento da seção de histórico -->
+            </section>
+
+            <!-- ════════ CONTEÚDO DA ABA: Skills ════════ -->
+            <!-- Seção dedicada à análise de componentes de IA (Skills) locais -->
+            <section id="skillsTab" class="tab-content">
+                <!-- Barra de ferramentas da aba de skills -->
+                <div class="history-toolbar glass-panel">
+                    <!-- Texto informativo -->
+                    <div class="toolbar-info"><i data-feather="zap"></i><span>Skills de IA encontradas nos seus
+                            projetos</span></div>
+                    <!-- Ações da toolbar (Buscar novas skills ou atualizar existentes) -->
+                    <div class="toolbar-actions">
+                        <!-- Botão para escanear pastas de projetos em busca de arquivos de skill -->
+                        <button id="scanSkillsBtn" class="action-btn scan-btn"><i
+                                data-feather="crosshair"></i><span>Escanear Skills</span></button>
+                        <!-- Botão para reavaliar todas as skills já cadastradas no histórico -->
+                        <button id="updateSkillsBtn" class="action-btn update-btn"><i
+                                data-feather="refresh-cw"></i><span>Reavaliar Todas</span></button>
+                        <!-- Fechamento das ações -->
+                    </div>
+                    <!-- Fechamento da toolbar -->
+                </div>
+
+                <!-- Barra de Busca de Skills -->
+                <div class="search-filters-bar glass-panel" style="margin-top: 15px; margin-bottom: 20px;">
+                    <div class="input-wrapper" style="margin-bottom: 10px; width: 100%;">
+                        <i data-feather="search" class="input-icon"></i>
+                        <input type="text" id="skillsSearchInput"
+                            placeholder="Buscar skill por nome, projeto ou descrição..." class="filter-input"
+                            style="width: 100%;">
+                    </div>
+                    <div class="dynamic-filters" id="skillsDynamicFilters"
+                        style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <!-- Selects serão injetados proceduralmente via JS -->
+                    </div>
+                </div>
+                <!-- Loader para varredura de skills, com aviso sobre tempo de espera -->
+                <div id="skillsLoading" class="loading-container hidden">
+                    <div class="loader">
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                    </div>
+                    <p class="loading-text" id="skillsLoadingText">Escaneando e analisando skills locais via Ollama...
+                        <br><span class="micro-text">Isso pode levar vários minutos.</span></p>
+                    <!-- Fechamento do loader de skills -->
+                </div>
+                <!-- Lista de cards de skills preenchida dinamicamente -->
+                <div id="skillsList" class="history-list">
+                    <!-- Estado vazio padrão -->
+                    <div class="empty-state" id="emptySkills"><i data-feather="zap" class="empty-icon"></i>
+                        <p>Nenhuma skill analisada ainda.</p><span class="micro-text">Clique em "Escanear Skills" para
+                            varrer as pastas de projetos.</span>
+                    </div>
+                    <!-- Estado vazio de busca -->
+                    <div class="empty-state hidden" id="emptySkillsSearch">
+                        <i data-feather="search" class="empty-icon"></i>
+                        <p>Nenhuma correspondência no histórico de Skills.</p>
+                        <span class="micro-text">Lembre-se que skills novas dentro dos projetos só são lidas ao clicar
+                            em "Escanear Skills".</span>
+                        <button id="btnNewSearchSkills" class="primary-btn discovery-btn" style="margin-top: 15px;">
+                            <span>Iniciar Nova Busca</span>
+                            <i data-feather="arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Fechamento da lista de skills -->
+                </div>
+                <!-- Fechamento da seção de skills -->
+            </section>
+
+            <!-- ════════ Sprint 25 (Bloco 2): TAB BUSCA cross-repo ════════ -->
+            <section id="searchTab" class="tab-content">
+                <div class="glass-panel search-controls">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <i data-feather="search" style="width:18px;height:18px;"></i>
+                        <strong style="color:#fff;">Busca de ferramentas (semântica)</strong>
+                        <small style="color:rgba(255,255,255,0.5);">— Descreva o que você precisa; o sistema entende a intenção e aponta as ferramentas reaproveitáveis.</small>
+                    </div>
+
+                    <input type="text" id="searchQueryInput" class="search-regex-input"
+                        placeholder="Descreva sua necessidade... ex: criar uma IDE, parsear PDF, framework de autenticação"
+                        autocomplete="off" />
+
+                    <div class="search-filters-row">
+                        <span style="color:rgba(255,255,255,0.55);font-size:13px;margin-right:6px;">Fontes:</span>
+                        <label class="fonte-checkbox">
+                            <input type="checkbox" id="fonteGithub" checked>
+                            GitHub
+                        </label>
+                        <label class="fonte-checkbox">
+                            <input type="checkbox" id="fonteHuggingface" checked>
+                            Hugging Face
+                        </label>
+                        <label class="fonte-checkbox">
+                            <input type="checkbox" id="fonteLocal" checked>
+                            Local
+                        </label>
+
+                        <span style="color:rgba(255,255,255,0.55);font-size:13px;margin-left:14px;">Status:</span>
+                        <select id="searchStatusFilter" style="padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;font-size:12px;">
+                            <option value="">Todos</option>
+                            <option value="reversa">Engenharia Reversa</option>
+                            <option value="escaneado">Só escaneados</option>
+                        </select>
+
+                        <label class="fonte-checkbox" style="margin-left:14px;" title="Tratar a busca como regex Python (avançado)">
+                            <input type="checkbox" id="searchRegexMode">
+                            Regex
+                        </label>
+
+                        <span style="margin-left:auto; color:rgba(255,255,255,0.55);font-size:13px;">Máx:</span>
+                        <select id="searchMaxResults" style="padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;font-size:12px;">
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                            <option value="250">250</option>
+                        </select>
+
+                        <button id="searchExecuteBtn" class="primary-btn" style="padding:8px 16px;font-size:13px;">
+                            <i data-feather="zap"></i> Buscar
+                        </button>
+                        <button id="searchRebuildBtn" class="secondary-btn" style="padding:8px 14px;font-size:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:rgba(255,255,255,0.8);cursor:pointer;">
+                            <i data-feather="refresh-cw" style="width:14px;height:14px;"></i> Rebuild Index
+                        </button>
+                    </div>
+                </div>
+
+                <div id="searchMeta" class="search-meta hidden">
+                    <span id="searchMetaText"></span>
+                    <span class="elapsed-badge" id="searchElapsedBadge"></span>
+                </div>
+
+                <!-- Fila de Engenharia Reversa a partir da busca -->
+                <div id="reversaQueueBar" class="reversa-queue-bar hidden">
+                    <div class="rqb-group">
+                        <button id="rqbEnqueueAll" class="rqb-btn rqb-ghost" type="button" title="Enfileirar todos os resultados">
+                            <i data-feather="layers"></i> Enfileirar todos
+                        </button>
+                        <button id="rqbEnqueuePending" class="rqb-btn rqb-ghost" type="button" title="Enfileirar só os que ainda não têm Eng. Reversa">
+                            <i data-feather="plus-circle"></i> Só pendentes
+                        </button>
+                    </div>
+                    <div class="rqb-status">
+                        <span id="rqbCount" class="rqb-count">Fila vazia</span>
+                        <div id="rqbProgressWrap" class="rqb-progress-wrap hidden"><div id="rqbProgressBar" class="rqb-progress-bar"></div></div>
+                        <span id="rqbCurrent" class="rqb-current"></span>
+                    </div>
+                    <div class="rqb-actions">
+                        <button id="rqbStart" class="rqb-btn rqb-primary" type="button" disabled>
+                            <i data-feather="play"></i> Iniciar fila
+                        </button>
+                        <button id="rqbClear" class="rqb-btn rqb-ghost" type="button" disabled>
+                            <i data-feather="x"></i> Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="searchHitsList" class="search-hits-list"></div>
+
+                <div id="searchEmptyState" class="hidden" style="text-align:center;padding:40px;color:rgba(255,255,255,0.5);">
+                    <i data-feather="search" style="width:32px;height:32px;opacity:0.4;"></i>
+                    <p>Digite um termo acima para buscar nos repositórios escaneados e nos Blueprints.</p>
+                </div>
+            </section>
+
+            <!-- ════════ Sprint 34.A: CONTEÚDO DA ABA LLM ════════ -->
+            <section id="llmTab" class="tab-content">
+                <div class="glass-panel" style="padding: 24px; margin-bottom: 20px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                        <div>
+                            <h2 style="margin:0 0 4px;">Provedores LLM</h2>
+                            <p style="margin:0;opacity:0.7;font-size:0.85rem;">Status e estatísticas dos provedores em uso. A cadeia ativa tenta cada um na ordem; se um falha, passa para o próximo. Com a nuvem desligada, que é o padrão, só os provedores locais aparecem.</p>
+                        </div>
+                        <button id="llmRefreshBtn" class="action-btn" title="Recarregar status">
+                            <i data-feather="refresh-cw"></i> Atualizar
+                        </button>
+                    </div>
+                    <div id="llmChainBadge" style="margin-bottom: 16px;"></div>
+                </div>
+                <div id="llmProvidersList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px;">
+                    <!-- Cards de provider preenchidos via loadLlmProviders() -->
+                </div>
+            </section>
+
+            <!-- ════════ CONTEÚDO DA ABA: Conexões ════════ -->
+            <!-- Onde a inferência roda (host local ou um dispositivo remoto pela
+                 Tailscale), chaves do OpenRouter, host local e permissão de nuvem.
+                 Tudo fica em configuracao_local.json, fora do Git; a chave nunca
+                 volta inteira do servidor (só a máscara). -->
+            <section id="conexoesTab" class="tab-content">
+                <div class="glass-panel conexoes-painel">
+                    <h2>Conexões</h2>
+                    <p class="conexoes-ajuda">Aqui você escolhe onde a inferência roda e guarda as chaves do OpenRouter. Tudo fica salvo nesta máquina, no arquivo <code>configuracao_local.json</code>, que fica fora do Git. As mudanças valem na hora, sem reiniciar o servidor.</p>
+                    <div id="conexoesStatus" class="conexoes-status" role="status" aria-live="polite"></div>
+                </div>
+
+                <!-- Onde a inferência roda: o host local é o padrão. O host remoto é
+                     outro dispositivo do usuário na mesma rede Tailscale; a lista de
+                     dispositivos se edita na janela conexoesTailscaleDialog (abaixo). -->
+                <div class="glass-panel conexoes-painel">
+                    <div class="conexoes-cabecalho">
+                        <h3 id="conexoesModoTitulo"><i data-feather="server"></i> Onde a inferência roda</h3>
+                        <button type="button" id="conexoesAbrirTailscale" class="action-btn" aria-haspopup="dialog" aria-controls="conexoesTailscaleDialog">Dispositivos na Tailscale…</button>
+                    </div>
+                    <div class="conexoes-modo" role="radiogroup" aria-labelledby="conexoesModoTitulo">
+                        <label class="conexoes-opcao">
+                            <input type="radio" name="conexoesModo" id="conexoesModoLocal" value="local" aria-labelledby="conexoesModoLocalNome" aria-describedby="conexoesModoLocalAjuda">
+                            <span class="conexoes-opcao-texto">
+                                <span id="conexoesModoLocalNome" class="conexoes-opcao-nome">Host local (padrão)</span>
+                                <span id="conexoesModoLocalAjuda" class="conexoes-opcao-ajuda">O Ollama deste computador. O código analisado não sai da máquina.</span>
+                            </span>
+                        </label>
+                        <label class="conexoes-opcao">
+                            <input type="radio" name="conexoesModo" id="conexoesModoRemoto" value="remoto" aria-labelledby="conexoesModoRemotoNome" aria-describedby="conexoesModoRemotoAjuda">
+                            <span class="conexoes-opcao-texto">
+                                <span id="conexoesModoRemotoNome" class="conexoes-opcao-nome">Host remoto pela Tailscale</span>
+                                <span id="conexoesModoRemotoAjuda" class="conexoes-opcao-ajuda">Outro dispositivo seu, ligado a este pela Tailscale, uma rede privada entre os seus dispositivos. Se ele não responder, a análise usa o host local.</span>
+                            </span>
+                        </label>
+                    </div>
+                    <p id="conexoesEmUso" class="conexoes-em-uso" aria-live="polite"></p>
+                    <h4 class="conexoes-subtitulo">Dispositivos remotos salvos</h4>
+                    <div id="conexoesHosts" class="conexoes-lista"></div>
+                </div>
+
+                <div class="glass-panel conexoes-painel">
+                    <h3><i data-feather="monitor"></i> Host local</h3>
+                    <!-- O host local é sempre este computador: o servidor recusa outro
+                         endereço aqui (PUT /api/conexoes/host-local) e ignora o do
+                         .env, ou um salvo antes dessa regra, que aponte para outra
+                         máquina. Nesse caso, o aviso abaixo mostra a frase do servidor
+                         (host_local.aviso), e "Em uso" mostra o endereço que vale. -->
+                    <p class="conexoes-ajuda">O Ollama deste computador, usado quando não há host remoto em uso ou quando ele não responde. O endereço é sempre deste computador: 127.0.0.1 ou localhost (com o servidor no Docker, host.docker.internal, o nome que o Docker dá a este computador). Um endereço de outra máquina é recusado aqui e, se vier do arquivo .env, é ignorado. Para usar o Ollama de outro dispositivo, escolha "Host remoto pela Tailscale". <span id="conexoesLocalOrigem"></span></p>
+                    <div id="conexoesLocalAviso" class="conexoes-resultado aviso conexoes-local-aviso" role="status"></div>
+                    <form id="conexoesFormLocal" class="conexoes-form" autocomplete="off">
+                        <input id="conexoesLocalUrl" class="search-regex-input" maxlength="300" placeholder="http://127.0.0.1:11434">
+                        <input id="conexoesLocalNome" class="search-regex-input" maxlength="60" placeholder="Nome (opcional, o sistema preenche)">
+                        <button type="submit" class="primary-btn">Salvar</button>
+                        <button type="button" id="conexoesLocalRestaurar" class="action-btn">Restaurar padrão</button>
+                    </form>
+                </div>
+
+                <div class="glass-panel conexoes-painel">
+                    <div class="conexoes-cabecalho">
+                        <h3><i data-feather="key"></i> Chaves do OpenRouter</h3>
+                        <button type="button" id="conexoesNenhumaChave" class="action-btn">Não usar chave</button>
+                    </div>
+                    <p class="conexoes-ajuda">Só são usadas com os provedores de nuvem permitidos (abaixo). A chave nunca é exibida inteira, só o começo e os 4 últimos caracteres.</p>
+                    <div id="conexoesChaves" class="conexoes-lista"></div>
+                    <form id="conexoesFormChave" class="conexoes-form" autocomplete="off">
+                        <input id="conexoesChaveValor" type="password" class="search-regex-input" maxlength="300" placeholder="Chave, ex.: sk-or-v1-..." autocomplete="new-password" required>
+                        <input id="conexoesChaveNome" class="search-regex-input" maxlength="60" placeholder="Nome (opcional, o sistema preenche)">
+                        <label class="fonte-checkbox"><input type="checkbox" id="conexoesChaveUsar" checked> Usar esta</label>
+                        <button type="submit" class="primary-btn">Adicionar</button>
+                    </form>
+                </div>
+
+                <div class="glass-panel conexoes-painel">
+                    <h3><i data-feather="cloud"></i> Provedores de nuvem</h3>
+                    <label class="fonte-checkbox conexoes-nuvem"><input type="checkbox" id="conexoesNuvem"> Permitir provedores de nuvem (o código analisado passa a ser enviado ao provedor)</label>
+                    <p class="conexoes-ajuda" id="conexoesNuvemOrigem"></p>
+                </div>
+
+                <!-- Janela "Host remoto pela Tailscale": o ID deste dispositivo e a lista
+                     de dispositivos remotos, um em uso por vez. A cada abertura, o
+                     script_v4.js (tailscaleAbrir) recarrega o estado do servidor e monta
+                     as linhas a partir dele. Nada é gravado antes de "Salvar e usar o
+                     selecionado", que manda tudo de uma vez em PUT /api/conexoes/tailscale.
+                     Esc e "Cancelar" fecham sem gravar. Com o salvamento em andamento,
+                     ficam travados: eles, e o conteúdo editável do fieldset
+                     tailscaleCampos. -->
+                <dialog id="conexoesTailscaleDialog" class="tailscale-dialog" aria-labelledby="tailscaleTitulo" aria-describedby="tailscaleAjuda">
+                    <form id="tailscaleForm" class="tailscale-form" novalidate autocomplete="off">
+                        <h2 id="tailscaleTitulo" class="tailscale-titulo">Host remoto pela Tailscale</h2>
+                        <ul id="tailscaleAjuda" class="tailscale-ajuda">
+                            <li>Os dois dispositivos precisam estar na mesma rede Tailscale, com o aplicativo dela ligado. A Tailscale liga os seus dispositivos numa rede privada, mesmo fora de casa.</li>
+                            <li>Em cada ID, use o IP <code>100.x.y.z</code> que a Tailscale mostra para o dispositivo (no aplicativo dela ou no comando <code>tailscale status</code>) ou o nome completo dele, terminado em <code>.ts.net</code>, como <code>mini-pc.tail1234.ts.net</code>. Um nome curto, como <code>mini-pc</code>, não serve: com a Tailscale desligada, o computador pode achá-lo na rede de casa, e o código iria sem a criptografia dela.</li>
+                            <li>O tráfego entre os dispositivos é criptografado pela Tailscale.</li>
+                        </ul>
+                        <fieldset id="tailscaleCampos" class="tailscale-campos" role="none">
+                            <div class="tailscale-campo tailscale-este">
+                                <label for="tailscaleEsteDispositivo">Este dispositivo (ID na Tailscale)</label>
+                                <input id="tailscaleEsteDispositivo" class="search-regex-input" required maxlength="253" placeholder="100.x.y.z ou nome completo .ts.net" spellcheck="false" autocapitalize="off" aria-describedby="tailscaleEsteAjuda">
+                                <p id="tailscaleEsteAjuda" class="tailscale-dica">O ID deste computador na Tailscale: o IP <code>100.x.y.z</code> ou o nome completo, terminado em <code>.ts.net</code>. Com ele, o sistema recusa, aqui e no "Usar" da lista, um dispositivo remoto com o mesmo nome ou o mesmo IP deste, em qualquer porta.</p>
+                            </div>
+                            <h3 id="tailscaleListaTitulo" class="tailscale-subtitulo">Dispositivos remotos</h3>
+                            <div id="tailscaleDispositivos" class="tailscale-lista" role="group" aria-labelledby="tailscaleListaTitulo"></div>
+                            <p id="tailscaleVazio" class="tailscale-dica hidden">Nenhum dispositivo na lista. Ao salvar, a análise passa a usar só o host local.</p>
+                            <button type="button" id="tailscaleAdicionar" class="action-btn">Adicionar dispositivo</button>
+                        </fieldset>
+                        <div class="tailscale-rodape">
+                            <div id="tailscaleStatus" class="conexoes-status tailscale-status" role="status"></div>
+                            <div class="tailscale-rodape-botoes">
+                                <button type="button" id="tailscaleCancelar" class="action-btn">Cancelar</button>
+                                <button type="submit" id="tailscaleSalvar" class="primary-btn">Salvar e usar o selecionado</button>
+                            </div>
+                        </div>
+                    </form>
+                </dialog>
+            </section>
+
+            <!-- Fechamento da área principal (main) -->
+            <!-- ════════ CONTEÚDO DA ABA: Capacidades (Sprint 58) ════════ -->
+            <section id="capacidadesTab" class="tab-content">
+
+                <!-- Painel 1: Validar Repositório (validação dinâmica — repo-validator) -->
+                <div class="glass-panel" style="margin-bottom:18px;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                        <i data-feather="check-circle" style="width:18px;height:18px;"></i>
+                        <strong style="color:#fff;">Validar Repositório</strong>
+                        <small style="color:rgba(255,255,255,0.5);">— clona, instala em sandbox e roda testes/lint/audit. Gate humano: planeje, aprove, rode.</small>
+                    </div>
+                    <input type="text" id="validatorInput" class="search-regex-input"
+                        placeholder="owner/repo, URL do GitHub, ou caminho local de uma pasta"
+                        autocomplete="off" />
+                    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                        <button id="validatorPlanBtn" class="btn-primary"><i data-feather="clipboard"></i> Planejar</button>
+                        <button id="validatorRunBtn" class="btn-secondary" disabled><i data-feather="play"></i> Aprovar e Rodar</button>
+                        <label class="fonte-checkbox" title="Remove o repo do cache ao final"><input type="checkbox" id="validatorCleanup"> Limpar cache ao final</label>
+                    </div>
+                    <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:6px;">
+                        Execução e rede exigem <code>VALIDATOR_ALLOW_EXEC</code>/<code>VALIDATOR_ALLOW_NETWORK</code> no <code>.env</code> (default off, air-gapped).</p>
+                    <div id="validatorResult" class="markdown-body" style="margin-top:12px;"></div>
+                </div>
+
+                <!-- Painel 2: Benchmark A/B de ruleset (skill-ab-benchmark) -->
+                <div class="glass-panel">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                        <i data-feather="bar-chart-2" style="width:18px;height:18px;"></i>
+                        <strong style="color:#fff;">Benchmark A/B de Ruleset</strong>
+                        <small style="color:rgba(255,255,255,0.5);">— mede o efeito de uma skill rodando as mesmas tarefas COM e SEM ela (Ollama local).</small>
+                    </div>
+                    <textarea id="benchRuleset" class="search-regex-input" rows="4"
+                        placeholder="Cole o ruleset/skill a testar (o texto injetado no system prompt do braço 'com a skill')"
+                        style="resize:vertical;"></textarea>
+                    <textarea id="benchTasks" class="search-regex-input" rows="4" style="resize:vertical;margin-top:8px;"
+                        placeholder="Uma tarefa por linha (>=3 p/ publicável). Ex:&#10;date picker em React&#10;validador de email&#10;cache simples em memória"></textarea>
+                    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+                        <label style="color:rgba(255,255,255,0.55);font-size:13px;">Tipo:
+                            <select id="benchTipo" style="padding:4px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;">
+                                <option value="codigo">Código (LOC)</option>
+                                <option value="prosa">Prosa (palavras)</option>
+                            </select>
+                        </label>
+                        <label style="color:rgba(255,255,255,0.55);font-size:13px;">n:
+                            <input type="number" id="benchN" value="1" min="1" max="4" style="width:54px;padding:4px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;"></label>
+                        <label class="fonte-checkbox" title="Audita se o treatment cortou segurança"><input type="checkbox" id="benchSeg" checked> Checklist de segurança</label>
+                        <button id="benchRunBtn" class="btn-primary"><i data-feather="play"></i> Rodar Benchmark</button>
+                    </div>
+                    <div id="benchResult" class="markdown-body" style="margin-top:12px;"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Rodapé da aplicação -->
+        <footer>
+            <!-- Garantia de privacidade e informação sobre o armazenamento de dados local -->
+            <p>🔒 Inferência local via <span class="highlight-text">Ollama</span> · Projetos em <span
+                    class="highlight-text">PROJECTS_PATH</span></p>
+            <!-- Fechamento do rodapé -->
+        </footer>
+        <!-- Fechamento do container principal -->
+    </div>
+
+    <!-- Importação do arquivo lógico Javascript da aplicação -->
+    <script src="script_v4.js?v=37"></script>
+    <!-- Script inline para inicializar os ícones da biblioteca Feather Icons
+         (guardado: sem a CDN, offline, `feather` não existe — etapa 3, frontend#8) -->
+    <script>if (window.feather) feather.replace();</script>
+    <!-- Fim do corpo do documento -->
+</body>
+<!-- Fim do documento HTML -->
+
+</html>

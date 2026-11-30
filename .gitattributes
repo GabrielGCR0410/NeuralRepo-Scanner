@@ -1,0 +1,9 @@
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.vbs text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+# Bibliotecas de terceiros em frontend/vendor: os SHA-256 do README de la valem
+# para os arquivos com LF, entao eles saem com LF em qualquer sistema.
+NeuralRepoScanner/frontend/vendor/**/*.js text eol=lf
+NeuralRepoScanner/frontend/vendor/**/*.css text eol=lf

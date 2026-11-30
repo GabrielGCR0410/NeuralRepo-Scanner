@@ -1,0 +1,30 @@
+# Pre-commit hooks de NeuralRepoScanner/
+# 1ª linha de defesa contra commit de segredos.
+#
+# Config usada quando NeuralRepoScanner/ é a raiz do repositório Git. Neste
+# repositório, a config ativa é a da raiz; esta fica para os testes do hook.
+# O pre-commit roda os hooks com cwd na raiz do repositório; por isso o `entry`
+# abaixo é relativo a NeuralRepoScanner/.
+#
+# Ativação e validação: na raiz do repositório, não dentro de NeuralRepoScanner/
+# (veja o CONTRIBUTING.md):
+#   pip install pre-commit
+#   pre-commit install
+#   pre-commit run --all-files
+#
+# Bypass do hook (--no-verify) é VETADO sem justificativa registrada num ADR em docs/adr.
+
+repos:
+  # ============================================================
+  # Lista de padrões críticos com halt imediato
+  # Custom hook executado pelo Python — escaneia padrões específicos
+  # que devem disparar BLOCK independente do detect-secrets
+  # ============================================================
+  - repo: local
+    hooks:
+      - id: critical-secret-patterns
+        name: Padrões críticos de segredo
+        entry: python scripts/check_critical_secrets.py
+        language: system
+        pass_filenames: true
+        types: [text]

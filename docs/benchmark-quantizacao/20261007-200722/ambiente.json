@@ -1,0 +1,97 @@
+{
+  "script_versao": 1,
+  "data": "2026-10-07T20:07:22-03:00",
+  "commit": "07d6a9e",
+  "host_ollama": "http://127.0.0.1:11434",
+  "ollama_local": true,
+  "ollama_versao": "0.40.0",
+  "so": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "nucleos_logicos": 20,
+  "ram_total_bytes": 34065997824,
+  "gpus": [
+    {
+      "nome": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "vram_total_bytes": 8585740288
+    }
+  ],
+  "rapl_disponivel": false,
+  "parametros": {
+    "modelos": [
+      "llama3.1:8b-instruct-q8_0",
+      "llama3.1:8b-instruct-q4_K_M"
+    ],
+    "repeticoes": 3,
+    "temperatura": 0.1,
+    "semente": 42,
+    "num_ctx": 32768,
+    "num_predict": 1536,
+    "intervalo_amostra_s": 0.5,
+    "casos": "NeuralRepoScanner/scripts/benchmark_casos.json",
+    "limite_casos": null
+  },
+  "modelos": [
+    {
+      "modelo": "llama3.1:8b-instruct-q8_0",
+      "rotulo": "Q8_0",
+      "detalhes": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q8_0"
+      },
+      "digest": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+      "tamanho_disco_bytes": 8540789934,
+      "carga_fria": {
+        "load_duration_s": 9.196,
+        "total_s": 13.423
+      },
+      "memoria_ollama": {
+        "size_bytes": 13138804078,
+        "size_vram_bytes": 6308023500,
+        "pct_na_gpu": 48.0,
+        "context_length": 32768
+      },
+      "linha_de_base": {
+        "ram_usada_bytes": 15786889216,
+        "vram_usada_bytes": 39845888
+      }
+    },
+    {
+      "modelo": "llama3.1:8b-instruct-q4_K_M",
+      "rotulo": "Q4_K_M",
+      "detalhes": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "tamanho_disco_bytes": 4920753328,
+      "carga_fria": {
+        "load_duration_s": 6.185,
+        "total_s": 6.453
+      },
+      "memoria_ollama": {
+        "size_bytes": 9518773696,
+        "size_vram_bytes": 6248820899,
+        "pct_na_gpu": 65.6,
+        "context_length": 32768
+      },
+      "linha_de_base": {
+        "ram_usada_bytes": 15081373696,
+        "vram_usada_bytes": 42991616
+      }
+    }
+  ],
+  "interrompido": false
+}

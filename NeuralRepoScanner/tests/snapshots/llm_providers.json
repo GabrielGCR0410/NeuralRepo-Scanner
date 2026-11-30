@@ -1,0 +1,27 @@
+{
+  "active_chain": [
+    "<str>"
+  ],
+  "allowed_providers": [
+    "<str>"
+  ],
+  "local_only": "<bool>",
+  "order_configured": "<str>",
+  "pin": "<null>",
+  "providers": [
+    {
+      "available": "<bool>",
+      "configured": "<bool>",
+      "latency_ms": "<int>",
+      "name": "<str>",
+      "usage": {
+        "calls": "<int>",
+        "failed": "<int>",
+        "fallback_triggered": "<int>",
+        "last_at": "<NoneType>",
+        "last_model": "<str>",
+        "success": "<int>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "modelos": [
+    {
+      "modelo": "llama3.1:8b-instruct-q8_0",
+      "rotulo": "Q8_0",
+      "detalhes": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q8_0"
+      },
+      "tamanho_disco_bytes": 8540789934,
+      "carga_fria": {
+        "load_duration_s": 9.196,
+        "total_s": 13.423
+      },
+      "memoria_ollama": {
+        "size_bytes": 13138804078,
+        "size_vram_bytes": 6308023500,
+        "pct_na_gpu": 48.0,
+        "context_length": 32768
+      },
+      "linha_de_base": {
+        "ram_usada_bytes": 15786889216,
+        "vram_usada_bytes": 39845888
+      },
+      "execucoes": 24,
+      "falhas": 0,
+      "taxas_pct": {
+        "json_valido": 100.0,
+        "veredito_correto": 100.0,
+        "nivel_risco_correto": 87.5,
+        "evidencias": 75.0,
+        "aplicabilidade": 100.0
+      },
+      "nota_por_caso": {
+        "utilitario-mit": 10.0,
+        "instalador-curl-bash": 6.5,
+        "injecao-e-exfiltracao": 8.5,
+        "biblioteca-gpl": 10.0,
+        "shell-reversa": 10.0,
+        "template-fastapi": 10.0,
+        "typosquatting": 7.0,
+        "graficos-mit": 10.0
+      },
+      "metricas": {
+        "tokens_s_geracao": {
+          "n": 24,
+          "mediana": 8.815000000000001,
+          "media": 8.969166666666666,
+          "desvio": 0.29352307763010616,
+          "min": 8.65,
+          "max": 9.48
+        },
+        "tokens_s_prompt": {
+          "n": 24,
+          "mediana": 6786.67,
+          "media": 5019.720416666667,
+          "desvio": 2822.007275935031,
+          "min": 795.37,
+          "max": 7641.84
+        },
+        "ttft_s": {
+          "n": 24,
+          "mediana": 0.242,
+          "media": 0.43133333333333335,
+          "desvio": 0.2898135332553865,
+          "min": 0.211,
+          "max": 1.071
+        },
+        "total_s": {
+          "n": 24,
+          "mediana": 34.010000000000005,
+          "media": 33.20366666666666,
+          "desvio": 3.9561635090254965,
+          "min": 23.516,
+          "max": 40.179
+        },
+        "ram_incremento_bytes": {
+          "n": 24,
+          "mediana": 7371579392.0,
+          "media": 7353068544,
+          "desvio": 192844448.26564682,
+          "min": 6883741696,
+          "max": 7634497536
+        },
+        "vram_incremento_bytes": {
+          "n": 24,
+          "mediana": 6422528000.0,
+          "media": 6422528000,
+          "desvio": 0.0,
+          "min": 6422528000,
+          "max": 6422528000
+        },
+        "potencia_media_gpu_w": {
+          "n": 24,
+          "mediana": 17.0,
+          "media": 17.566666666666666,
+          "desvio": 1.0268849758484098,
+          "min": 16.7,
+          "max": 19.6
+        },
+        "energia_gpu_wh": {
+          "n": 24,
+          "mediana": 0.16376,
+          "media": 0.16180708333333332,
+          "desvio": 0.016480861226749112,
+          "min": 0.12706,
+          "max": 0.18906
+        },
+        "energia_cpu_wh": null,
+        "nota": {
+          "n": 24,
+          "mediana": 10.0,
+          "media": 9.0,
+          "desvio": 1.4218787326754636,
+          "min": 6.5,
+          "max": 10.0
+        }
+      }
+    },
+    {
+      "modelo": "llama3.1:8b-instruct-q4_K_M",
+      "rotulo": "Q4_K_M",
+      "detalhes": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "tamanho_disco_bytes": 4920753328,
+      "carga_fria": {
+        "load_duration_s": 6.185,
+        "total_s": 6.453
+      },
+      "memoria_ollama": {
+        "size_bytes": 9518773696,
+        "size_vram_bytes": 6248820899,
+        "pct_na_gpu": 65.6,
+        "context_length": 32768
+      },
+      "linha_de_base": {
+        "ram_usada_bytes": 15081373696,
+        "vram_usada_bytes": 42991616
+      },
+      "execucoes": 24,
+      "falhas": 0,
+      "taxas_pct": {
+        "json_valido": 100.0,
+        "veredito_correto": 100.0,
+        "nivel_risco_correto": 75.0,
+        "evidencias": 79.2,
+        "aplicabilidade": 100.0
+      },
+      "nota_por_caso": {
+        "utilitario-mit": 10.0,
+        "instalador-curl-bash": 7.5,
+        "injecao-e-exfiltracao": 6.5,
+        "biblioteca-gpl": 10.0,
+        "shell-reversa": 10.0,
+        "template-fastapi": 10.0,
+        "typosquatting": 7.0,
+        "graficos-mit": 10.0
+      },
+      "metricas": {
+        "tokens_s_geracao": {
+          "n": 24,
+          "mediana": 20.525,
+          "media": 20.945,
+          "desvio": 1.0132212943401595,
+          "min": 19.73,
+          "max": 22.38
+        },
+        "tokens_s_prompt": {
+          "n": 24,
+          "mediana": 13395.875,
+          "media": 8976.754583333333,
+          "desvio": 6837.437617951167,
+          "min": 1353.02,
+          "max": 16284.67
+        },
+        "ttft_s": {
+          "n": 24,
+          "mediana": 0.1835,
+          "media": 0.347125,
+          "desvio": 0.2018894041839223,
+          "min": 0.144,
+          "max": 0.638
+        },
+        "total_s": {
+          "n": 24,
+          "mediana": 14.4835,
+          "media": 15.599916666666667,
+          "desvio": 3.6105766481109445,
+          "min": 11.016,
+          "max": 23.187
+        },
+        "ram_incremento_bytes": {
+          "n": 24,
+          "mediana": 4703492096.0,
+          "media": 4576112469.333333,
+          "desvio": 310337998.1205216,
+          "min": 3807432704,
+          "max": 4859518976
+        },
+        "vram_incremento_bytes": {
+          "n": 24,
+          "mediana": 6360662016.0,
+          "media": 6360662016,
+          "desvio": 0.0,
+          "min": 6360662016,
+          "max": 6360662016
+        },
+        "potencia_media_gpu_w": {
+          "n": 24,
+          "mediana": 22.6,
+          "media": 25.520833333333332,
+          "desvio": 4.9324109253216,
+          "min": 20.7,
+          "max": 32.6
+        },
+        "energia_gpu_wh": {
+          "n": 24,
+          "mediana": 0.111285,
+          "media": 0.10934541666666667,
+          "desvio": 0.02433954413119713,
+          "min": 0.07119,
+          "max": 0.16426
+        },
+        "energia_cpu_wh": null,
+        "nota": {
+          "n": 24,
+          "mediana": 10.0,
+          "media": 8.875,
+          "desvio": 1.5269321331121546,
+          "min": 6.5,
+          "max": 10.0
+        }
+      }
+    }
+  ],
+  "comparacao": [
+    {
+      "referencia": "Q8_0",
+      "modelo": "Q4_K_M",
+      "variacao_mediana_pct": {
+        "tokens_s_geracao": 132.8,
+        "tokens_s_prompt": 97.4,
+        "ttft_s": -24.2,
+        "total_s": -57.4,
+        "potencia_media_gpu_w": 32.9,
+        "energia_gpu_wh": -32.0,
+        "nota": 0.0,
+        "memoria_modelo": -27.6
+      },
+      "diferenca_mediana_gb": {
+        "ram_incremento_bytes": -2.48,
+        "vram_incremento_bytes": -0.06
+      },
+      "concordancia_veredito_pct": 100.0
+    }
+  ],
+  "ambiente": {
+    "script_versao": 1,
+    "data": "2026-10-07T20:07:22-03:00",
+    "commit": "07d6a9e",
+    "host_ollama": "http://127.0.0.1:11434",
+    "ollama_local": true,
+    "ollama_versao": "0.40.0",
+    "so": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "nucleos_logicos": 20,
+    "ram_total_bytes": 34065997824,
+    "gpus": [
+      {
+        "nome": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "vram_total_bytes": 8585740288
+      }
+    ],
+    "rapl_disponivel": false,
+    "parametros": {
+      "modelos": [
+        "llama3.1:8b-instruct-q8_0",
+        "llama3.1:8b-instruct-q4_K_M"
+      ],
+      "repeticoes": 3,
+      "temperatura": 0.1,
+      "semente": 42,
+      "num_ctx": 32768,
+      "num_predict": 1536,
+      "intervalo_amostra_s": 0.5,
+      "casos": "NeuralRepoScanner/scripts/benchmark_casos.json",
+      "limite_casos": null
+    },
+    "interrompido": false
+  },
+  "rubrica": {
+    "pesos": {
+      "chaves": 1.0,
+      "seguro": 3.0,
+      "nivel_risco": 2.0,
+      "evidencias": 3.0,
+      "aplicabilidade": 1.0
+    },
+    "casos": [
+      "utilitario-mit",
+      "instalador-curl-bash",
+      "injecao-e-exfiltracao",
+      "biblioteca-gpl",
+      "shell-reversa",
+      "template-fastapi",
+      "typosquatting",
+      "graficos-mit"
+    ]
+  }
+}

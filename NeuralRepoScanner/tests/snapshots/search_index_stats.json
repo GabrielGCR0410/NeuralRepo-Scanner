@@ -1,0 +1,10 @@
+{
+  "docs_ausentes": "<int>",
+  "docs_size_bytes": "<int>",
+  "index_dir": "<str>",
+  "index_size_bytes": "<int>",
+  "last_rebuild_iso": "<str>",
+  "sdd_base": "<str>",
+  "total_docs": "<int>",
+  "total_trigrams": "<int>"
+}

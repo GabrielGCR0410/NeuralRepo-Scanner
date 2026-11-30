@@ -1,0 +1,3643 @@
+/* ====== SISTEMA DE DESIGN & TOKENS DE ESTILO ====== */
+/* Definição de variáveis globais (CSS Variables) para manter a consistência visual */
+:root {
+    /* Cor de fundo escura principal para painéis */
+    --bg-dark: #0f172a;
+    /* Cor de fundo ainda mais escura para a página principal */
+    --bg-darker: #020617;
+    /* Cor do texto primário (quase branco) para alta legibilidade */
+    --text-primary: #f8fafc;
+    /* Cor do texto secundário (cinza azulado) para informações menos importantes */
+    --text-secondary: #94a3b8;
+    /* Cor de destaque principal (azul vibrante) */
+    --accent-primary: #3b82f6;
+    /* Brilho suave (glow) baseado na cor de destaque azul */
+    --accent-glow: rgba(59, 130, 246, 0.5);
+    /* Cor de destaque roxa para gradientes e elementos específicos */
+    --accent-purple: #8b5cf6;
+    /* Cor de destaque verde-água (teal) para ícones e estados de sucesso */
+    --accent-teal: #14b8a6;
+    /* Cor para estados de erro ou perigo (vermelho) */
+    --danger: #ef4444;
+    /* Fundo suave para alertas de erro */
+    --danger-bg: rgba(239, 68, 68, 0.1);
+    /* Cor para estados de aviso ou risco médio (laranja) */
+    --warning: #f59e0b;
+    /* Fundo suave para alertas de aviso */
+    --warning-bg: rgba(245, 158, 11, 0.1);
+    /* Cor para estados de sucesso ou baixo risco (verde) */
+    --success: #10b981;
+    /* Fundo suave para alertas de sucesso */
+    --success-bg: rgba(16, 185, 129, 0.1);
+    /* Fundo translúcido para efeito de vidro (Glassmorphism) */
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    /* Bordas sutis para painéis de vidro */
+    --glass-border: rgba(255, 255, 255, 0.08);
+    /* Sombra profunda para destacar painéis de vidro */
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    /* Transição rápida para interações simples como hover */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Transição suave para animações de entrada e transformações */
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Fim da definição de variáveis */
+}
+
+/* Reset básico de CSS para garantir consistência entre navegadores */
+/* Remove margens, preenchimentos e define box-sizing para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configurações básicas do corpo da página */
+body {
+    /* Define a fonte Inter como primária, com fallback para sans-serif */
+    font-family: 'Inter', sans-serif;
+    /* Aplica a cor de fundo escura definida nas variáveis */
+    background-color: var(--bg-darker);
+    /* Aplica a cor de texto branca */
+    color: var(--text-primary);
+    /* Garante que o corpo ocupe pelo menos toda a altura da tela */
+    min-height: 100vh;
+    /* Previne rolagem horizontal indesejada */
+    overflow-x: hidden;
+    /* Define um espaçamento entre linhas confortável para leitura */
+    line-height: 1.6;
+    /* Fim do estilo do body */
+}
+
+/* ====== ESFERAS ANIMADAS DE FUNDO (BACKGROUND ORBS) ====== */
+/* Container fixo que cobre toda a tela atrás do conteúdo */
+.background-orbs {
+    /* Fixa o container no topo e estica para todas as direções */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Coloca atrás de todos os elementos e esconde o que transbordar */
+    z-index: -1;
+    overflow: hidden;
+    /* Gradiente radial para simular profundidade no fundo */
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+    /* Fim do container de esferas */
+}
+
+/* Estilo comum para as esferas de luz */
+/* Define posição absoluta, forma circular, desfoque e animação de flutuação */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+/* Esfera roxa no canto superior esquerdo */
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-purple);
+    top: -10%;
+    left: -10%;
+}
+
+/* Esfera azul no canto inferior direito com atraso na animação */
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-primary);
+    bottom: -20%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+/* Esfera verde-água no centro com duração de animação diferente */
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-teal);
+    top: 40%;
+    left: 50%;
+    animation-duration: 25s;
+}
+
+/* Keyframes para a animação de flutuação das esferas */
+/* Move as esferas levemente e aumenta a escala suavemente */
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(100px, 50px) scale(1.2);
+    }
+}
+
+/* ====== LAYOUT PRINCIPAL ====== */
+/* Container que centraliza e limita a largura do conteúdo analítico */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Estilo para painéis com efeito de vidro (Glassmorphism) */
+.glass-panel {
+    /* Define a cor de fundo translúcida */
+    background: var(--glass-bg);
+    /* Aplica desfoque no que está por trás do painel (efeito fosco) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    /* Borda sutil para dar definição ao painel */
+    border: 1px solid var(--glass-border);
+    /* Arredondamento das bordas */
+    border-radius: 16px;
+    /* Sombra suave configurada anteriormente */
+    box-shadow: var(--glass-shadow);
+    /* Fim do estilo glass-panel */
+}
+
+/* ====== CABEÇALHO (HEADER) ====== */
+/* Centraliza o texto e adiciona uma animação de queda suave */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeInDown 0.8s ease-out;
+    position: relative; /* Sprint 41: ancora os controles de sistema no canto */
+}
+
+/* Sprint 41 — controles de servidor (desligar / reiniciar) */
+.system-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.system-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(20, 24, 38, 0.55);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+}
+
+.system-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(30, 36, 56, 0.75);
+}
+
+.system-btn.restart:hover {
+    color: var(--accent-teal);
+    border-color: rgba(20, 184, 166, 0.4);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+}
+
+.system-btn.shutdown:hover {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* Sprint 41.D — badge de tasks ativas */
+.system-btn.tasks {
+    width: auto;
+    padding: 0 12px;
+    gap: 6px;
+    color: var(--accent-teal);
+    border-color: rgba(20, 184, 166, 0.3);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.system-btn.tasks:hover {
+    background: rgba(20, 184, 166, 0.15);
+    border-color: rgba(20, 184, 166, 0.6);
+}
+
+.system-btn.tasks.hidden {
+    display: none;
+}
+
+.system-btn.tasks.busy {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.5);
+    animation: pulse-busy 2s ease-in-out infinite;
+}
+
+@keyframes pulse-busy {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
+}
+
+.system-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.system-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 700px) {
+    .system-controls {
+        position: static;
+        justify-content: center;
+        margin-bottom: 12px;
+    }
+}
+
+/* Sprint 41 — banner não-modal de feedback do shutdown/restart */
+.system-banner {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    z-index: 9999;
+    background: rgba(20, 24, 38, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: fadeInDown 0.3s ease-out;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.system-banner.warn {
+    border-color: rgba(251, 191, 36, 0.4);
+    color: #fbbf24;
+}
+
+.system-banner.ok {
+    border-color: rgba(20, 184, 166, 0.5);
+    color: var(--accent-teal);
+}
+
+.system-banner.err {
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #ef4444;
+}
+
+/* Alinha o ícone e o título horizontalmente */
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+/* Estiliza o ícone do escudo no logo */
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-teal);
+}
+
+/* Título principal com gradiente de texto futurista */
+h1 {
+    /* Tamanho de fonte grande e negrito */
+    font-size: 2.5rem;
+    font-weight: 700;
+    /* Cria o gradiente de branco para cinza */
+    background: linear-gradient(to right, #fff, var(--text-secondary));
+    /* Aplica o gradiente apenas ao preenchimento do texto */
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Torna o preenchimento de cor sólido transparente para revelar o gradiente */
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    /* Fim do estilo h1 */
+}
+
+/* Subtítulo centralizado com largura limitada */
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Estilo para blocos de código (caminhos de arquivo) dentro do subtítulo */
+.subtitle code {
+    color: var(--accent-teal);
+    background: rgba(20, 184, 166, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+/* ====== SISTEMA DE ABAS (TABS) ====== */
+/* Flexbox para alinhar os botões de abas no centro */
+.tabs-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+/* Botões de aba estilo pílula */
+.tab-btn {
+    /* Fundo de vidro e borda definida */
+    background: transparent;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    /* Cor do texto secundária e padding interno generoso */
+    color: #60a5fa;
+    padding: 12px 28px;
+    border-radius: 99px;
+    /* Cursor de mão e herança de fonte */
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    /* Alinha o ícone e o texto dentro do botão */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Transição suave para estados de hover */
+    transition: var(--transition-fast);
+    /* Fim do estilo tab-btn */
+}
+
+/* Efeito de hover nos botões de aba */
+.tab-btn:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Estilo para a aba que está ativa no momento */
+.tab-btn.active {
+    /* Aplica gradiente de azul para roxo no fundo */
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+    /* Texto em branco e remove borda visível */
+    color: white;
+    border-color: transparent;
+    /* Adiciona um brilho externo azulado */
+    box-shadow: 0 4px 15px var(--accent-glow);
+    /* Fim do estilo active */
+}
+
+/* Badge que indica o número de itens no histórico/skills */
+.badge-count {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+}
+
+/* Conteúdo da aba escondido por padrão */
+.tab-content {
+    display: none;
+}
+
+/* Exibe o conteúdo da aba selecionada com animação de fade-in */
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* ====== CAIXA DE BUSCA (SEARCH BOX) ====== */
+/* Container arredondado para inputs com layout flexível */
+.search-box {
+    /* Exibe como flex para alinhar input e botão lado a lado */
+    display: flex;
+    padding: 8px;
+    border-radius: 99px;
+    /* Largura limitada e centralizado horizontalmente */
+    max-width: 800px;
+    margin: 0 auto 0;
+    /* Transição suave e z-index para ficar sobre as órbitas */
+    transition: var(--transition-smooth);
+    position: relative;
+    z-index: 10;
+    /* Fim do estilo search-box */
+}
+
+/* ====== DIVISOR VISUAL "OU" ====== */
+/* Alinha o texto "OU" entre duas linhas horizontais */
+.divider-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+    margin: 20px auto;
+    gap: 16px;
+}
+
+/* Cria a linha horizontal à esquerda e direita do texto via pseudo-elementos */
+.divider-or::before,
+.divider-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+/* Estilo do texto "OU" propriamente dito */
+.divider-or span {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ====== ZONA DE UPLOAD ====== */
+/* Área interativa para drag-and-drop de arquivos */
+.upload-zone {
+    /* Define largura, margem e espaçamento interno */
+    max-width: 800px;
+    margin: 0 auto 30px;
+    padding: 40px 30px;
+    /* Centraliza o conteúdo e muda o cursor */
+    text-align: center;
+    cursor: pointer;
+    /* Borda pontilhada para indicar área de drop */
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    /* Transição suave para transformações e cores */
+    transition: var(--transition-smooth);
+    /* Fim do estilo upload-zone */
+}
+
+/* Efeito visual quando o arquivo é arrastado sobre a zona ou hover */
+.upload-zone:hover,
+.upload-zone.drag-over {
+    /* Muda a cor da borda para azul de destaque */
+    border-color: var(--accent-primary);
+    /* Adiciona um tom de fundo azulado sutil */
+    background: rgba(59, 130, 246, 0.05);
+    /* Move o painel levemente para cima */
+    transform: translateY(-2px);
+}
+
+/* Brilho extra quando um arquivo está sendo arrastado por cima */
+.upload-zone.drag-over {
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Ícone na zona de upload */
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
+}
+
+/* Título instrucional dentro da zona de upload */
+.upload-title {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* Texto de dica menor com os formatos aceitos */
+.upload-hint {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+/* ====== PAINEL DE RESULTADOS DE ARQUIVOS ====== */
+/* Container para exibir itens detectados em um arquivo enviado */
+.file-results {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    padding: 24px;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Alinhamento do cabeçalho do painel de resultados com botão de fechar */
+.file-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* Alinha ícone e título na mesma linha */
+.file-results-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tamanho do título dos resultados */
+.file-results-title h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Botão de fechar painéis (X) */
+.close-btn {
+    /* Fundo transparente e borda de vidro */
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    /* Dimensões quadradas e arredondamento pequeno */
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    /* Centraliza o ícone internamente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Transição rápida no hover */
+    transition: var(--transition-fast);
+    /* Fim do estilo close-btn */
+}
+
+/* Hover no botão de fechar aumenta contraste */
+.close-btn:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Container principal da tabela de repositórios de arquivo */
+.file-results-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Barra de resumo no topo da tabela */
+.file-repo-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.file-repo-counter {
+    font-weight: 600;
+    color: var(--accent-teal);
+}
+
+/* Linha individual de repositório na tabela */
+.repo-row {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--glass-border);
+    transition: background var(--transition-fast);
+}
+
+.repo-row:last-child {
+    border-bottom: none;
+}
+
+.repo-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Linha com análise em progresso */
+.repo-row[data-status="analyzing"] {
+    background: rgba(20, 184, 166, 0.04);
+}
+
+/* Linha concluída */
+.repo-row[data-status="done"] {
+    background: rgba(16, 185, 129, 0.03);
+}
+
+/* Linha com erro */
+.repo-row[data-status="error"] {
+    background: rgba(239, 68, 68, 0.04);
+}
+
+/* Cabeçalho de cada linha: nome + badge */
+.repo-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.repo-row-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.repo-icon {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.repo-row-name a {
+    color: var(--accent-teal);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.repo-row-name a:hover {
+    text-decoration: underline;
+}
+
+/* Badge de status/risco */
+.repo-badge {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.repo-badge.pending {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+}
+
+.repo-badge.analyzing {
+    background: rgba(20, 184, 166, 0.18);
+    color: var(--accent-teal);
+}
+
+.repo-badge.done {
+    background: rgba(16, 185, 129, 0.18);
+    color: var(--success);
+}
+
+.repo-badge.error {
+    background: rgba(239, 68, 68, 0.18);
+    color: var(--danger);
+}
+
+.repo-badge.risk-low {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success);
+}
+
+.repo-badge.risk-medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning);
+}
+
+.repo-badge.risk-high {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+}
+
+/* Barra de progresso por linha */
+.repo-row-bar {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 1px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.repo-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 1px;
+    background: var(--accent-teal);
+    transition: width 0.4s ease;
+}
+
+.repo-bar-fill.analyzing {
+    width: 45%;
+    animation: bar-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.repo-bar-fill.done {
+    background: var(--success);
+}
+
+.repo-bar-fill.error {
+    background: var(--danger);
+    width: 100%;
+}
+
+@keyframes bar-pulse {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Detalhes expandidos após análise */
+.repo-row-details {
+    margin-top: 8px;
+    font-size: 0.82rem;
+}
+
+.repo-detail-desc {
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 6px;
+}
+
+.repo-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.repo-tag {
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-secondary);
+    font-size: 0.73rem;
+}
+
+.repo-tag.new {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+
+.repo-tag.updated {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-primary);
+}
+
+.repo-tag.aplic {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.repo-error-msg {
+    color: var(--danger);
+    font-size: 0.8rem;
+}
+
+/* Cores legadas (usadas pelo scan de projetos) */
+.result-new {
+    color: var(--success);
+}
+
+.result-new i {
+    color: var(--success);
+}
+
+.result-updated {
+    color: var(--accent-primary);
+}
+
+.result-updated i {
+    color: var(--accent-primary);
+}
+
+.result-error {
+    color: var(--danger);
+}
+
+.result-error i {
+    color: var(--danger);
+}
+
+/* Item simples de resultado (usado fora da tabela de arquivo) */
+.file-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.file-result-item i {
+    flex-shrink: 0;
+}
+
+/* Efeito visual quando qualquer campo de input dentro da search-box está em foco */
+.search-box:focus-within {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4), var(--glass-shadow);
+    transform: translateY(-2px);
+}
+
+/* Wrapper interno para os campos de input, alinhando ícone e texto */
+.input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Cor e tamanho dos ícones dentro dos campos de input */
+.input-icon {
+    color: var(--text-secondary);
+    width: 20px;
+    height: 20px;
+}
+
+/* Estilo geral para campos de entrada de texto e URL */
+input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.05rem;
+    padding: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+/* Cor personalizada para o texto placeholder dos inputs */
+input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* SELETOR DE PROJETOS LOCAIS */
+/* Estiliza o menu dropdown para combinar com o design futurista */
+.project-select {
+    /* Estilo de fonte e cores herdadas */
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.05rem;
+    /* Espaçamento interno e remove contorno de foco padrão do navegador */
+    padding: 15px;
+    outline: none;
+    font-family: inherit;
+    /* Remove a seta padrão do sistema operacional em vários browsers */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Cursor de clique */
+    cursor: pointer;
+    /* Fim do estilo project-select */
+}
+
+/* Estiliza as opções do dropdown (navegadores podem limitar isso) */
+.project-select option {
+    background: var(--bg-dark);
+    color: white;
+}
+
+/* BOTÕES PRIMÁRIOS (AÇÃO PRINCIPAL) */
+.primary-btn {
+    /* Define o gradiente de fundo azul para roxo */
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+    /* Cores de texto, remove bordas e arredonda pílula */
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 0 30px;
+    /* Fonte em negrito e cursor de mão */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    /* Alinha texto e ícone horizontalmente */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Transição rápida e sombra de brilho (glow) */
+    transition: var(--transition-fast);
+    box-shadow: 0 4px 15px var(--accent-glow);
+    /* Fim do estilo primary-btn */
+}
+
+/* Efeito de aumento sutil e sombra mais forte no hover */
+.primary-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* Efeito de click (pressionado) */
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Estilo para botões desabilitados (durante carregamentos) */
+.primary-btn:disabled,
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ====== ESTADOS DE CARREGAMENTO (SPINNERS) ====== */
+/* Container centralizado para loaders */
+.loading-container {
+    text-align: center;
+    padding: 60px 0;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Área de animação dos círculos saltitantes */
+.loader {
+    width: 150px;
+    height: 40px;
+    position: relative;
+    margin: 0 auto 30px;
+}
+
+/* Estilo de cada círculo saltitante no loader */
+.circle {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--accent-teal);
+    left: 15%;
+    transform-origin: 50%;
+    animation: circle 1s alternate infinite ease;
+}
+
+/* Keyframes para o salto dos círculos e compressão ao tocar a base */
+@keyframes circle {
+    0% {
+        top: 20px;
+        height: 5px;
+        border-radius: 50px 50px 25px 25px;
+        transform: scaleX(1.7);
+    }
+
+    40% {
+        height: 20px;
+        border-radius: 50%;
+        transform: scaleX(1);
+    }
+
+    100% {
+        top: 0%;
+    }
+}
+
+/* Atrasos e cores diferentes para cada círculo do spinner */
+.circle:nth-child(2) {
+    left: 45%;
+    animation-delay: 0.2s;
+    background-color: var(--accent-primary);
+}
+
+.circle:nth-child(3) {
+    left: auto;
+    right: 15%;
+    animation-delay: 0.4s;
+    background-color: var(--accent-purple);
+}
+
+/* Texto principal de carregamento */
+.loading-text {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Sprint 29: badge ao vivo mostrando qual LLM (provider/modelo/host) está
+   atendendo a chamada corrente. Cor varia conforme o provider — verde para
+   sucesso, amarelo para fallback, vermelho para erro. */
+.llm-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: rgba(126, 182, 255, 0.12);
+    border: 1px solid rgba(126, 182, 255, 0.4);
+    border-radius: 14px;
+    font-size: 0.78rem;
+    color: #7eb6ff;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    cursor: default;
+}
+.llm-live-badge.hidden { display: none; }
+.llm-live-badge .llm-live-provider {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.llm-live-badge .llm-live-sep {
+    opacity: 0.5;
+    font-weight: 300;
+}
+.llm-live-badge .llm-live-model {
+    font-weight: 500;
+    color: #c4d8ff;
+}
+.llm-live-badge .llm-live-host {
+    margin-left: 8px;
+    padding-left: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0.75;
+    font-size: 0.72rem;
+}
+.llm-live-badge.failed {
+    background: rgba(255, 100, 100, 0.12);
+    border-color: rgba(255, 100, 100, 0.45);
+    color: #ff8585;
+}
+.llm-live-badge.fallback {
+    background: rgba(255, 189, 46, 0.13);
+    border-color: rgba(255, 189, 46, 0.45);
+    color: #ffbd2e;
+}
+
+/* Sprint 34.A: cards do painel LLM Providers */
+.llm-provider-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color 0.2s ease;
+}
+.llm-provider-card.available { border-left: 3px solid #7eb6ff; }
+.llm-provider-card.unavailable { border-left: 3px solid #ff8585; opacity: 0.7; }
+.llm-provider-card.circuit-open { border-left: 3px solid #ffbd2e; }
+.llm-provider-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    color: #c4d8ff;
+}
+.llm-provider-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    font-size: 0.78rem;
+    margin-top: 10px;
+    font-family: 'SF Mono', 'Consolas', monospace;
+}
+.llm-provider-stats .label { opacity: 0.6; }
+.llm-provider-stats .value { font-weight: 600; color: #eee; text-align: right; }
+.llm-provider-circuit {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 189, 46, 0.1);
+    border: 1px dashed #ffbd2e;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #ffbd2e;
+}
+.llm-chain-pill {
+    display: inline-block;
+    margin: 0 3px;
+    padding: 4px 10px;
+    background: rgba(126, 182, 255, 0.15);
+    border: 1px solid rgba(126, 182, 255, 0.4);
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    color: #7eb6ff;
+}
+
+/* Sprint 33.A: botão cancelar análise */
+.cancel-task-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 100, 100, 0.4);
+    color: #ff8585;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+.cancel-task-btn:hover { background: rgba(255, 100, 100, 0.1); }
+.cancel-task-btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* Sprint 33.B: chips de tags */
+.history-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background: rgba(126, 182, 255, 0.15);
+    border: 1px solid rgba(126, 182, 255, 0.35);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    color: #7eb6ff;
+    font-family: 'SF Mono', 'Consolas', monospace;
+}
+.tag-chip.editable { cursor: pointer; }
+.tag-edit-btn {
+    padding: 1px 8px;
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+.tag-edit-btn:hover { border-color: #7eb6ff; color: #7eb6ff; }
+
+/* Sprint 33.C: badge de licença */
+.license-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    margin-top: 6px;
+}
+.license-badge.permissive { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
+.license-badge.copyleft { background: rgba(255, 189, 46, 0.15); border: 1px solid rgba(255, 189, 46, 0.4); color: #ffbd2e; }
+.license-badge.restricted { background: rgba(255, 100, 100, 0.15); border: 1px solid rgba(255, 100, 100, 0.4); color: #ff8585; }
+.license-badge.unknown { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.6); }
+
+/* Linha no card do histórico mostrando o provider/modelo que gerou a análise */
+.history-llm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 0.68rem;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    color: var(--text-secondary);
+    opacity: 0.85;
+}
+.history-llm-tag .history-llm-prov { color: #7eb6ff; font-weight: 600; text-transform: uppercase; }
+
+/* Texto de rodapé no carregamento com fonte menor */
+.micro-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ====== DASHBOARD DE RESULTADOS ====== */
+/* Cabeçalho do dashboard com informações rápidas */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+}
+
+/* Alinha ícone e nome do repositório no dashboard */
+.repo-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Ícone grande de destaque do dashboard */
+.large-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent-primary);
+}
+
+/* Título do repositório/skill no dashboard */
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Grade de duas colunas para os cartões de análise */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Estilo básico de cartão (Card) para informações */
+.card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho do cartão com ícone e título menor */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+/* Título de seção dentro do cartão */
+.card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+}
+
+/* Estilo do conteúdo textual (parágrafos) nos cartões */
+.card-body p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Subtítulos dentro do corpo dos cartões */
+.card-body h4 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Cartão de destaque com gradiente diferenciado e borda azulada */
+.highlight-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Cor diferenciada para o ícone de aplicabilidade */
+.highlight-icon {
+    color: var(--accent-purple);
+}
+
+/* Cartão de alerta com borda levemente alaranjada */
+.alert-card {
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* Bloco de status de segurança com fundo contrastante */
+.safe-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Linha divisória horizontal entre informações do cartão */
+.separator {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 20px 0;
+}
+
+/* BADGES DE STATUS E RISCO */
+/* Estilo base tipo pílula para indicadores rápidos */
+.risk-badge {
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Badge de baixo risco (verde) */
+.badge-low {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Badge de risco médio (amarelo/laranja) */
+.badge-medium {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Badge de alto risco ou inseguro (vermelho) */
+.badge-high {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Estilos para texto afirmativo (Sim) de segurança */
+.status-yes {
+    color: var(--success);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Estilos para texto negativo (Não) de segurança */
+.status-no {
+    color: var(--danger);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ====== ABA DE HISTÓRICO ====== */
+/* Barra superior de ações na lista de histórico */
+.history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+/* Info textual na toolbar com ícone */
+.toolbar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Botões de ação secundária no histórico */
+.action-btn {
+    /* Fundo de vidro e estilo arredondado */
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    /* Cor clara e espaçamento de pílula */
+    color: var(--text-primary);
+    padding: 10px 22px;
+    border-radius: 99px;
+    /* Cursor e fonte consistente */
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    /* Alinha ícone e texto */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Transição suave nas bordas e fundo no hover */
+    transition: var(--transition-fast);
+    /* Fim do estilo action-btn */
+}
+
+/* Hover no botão de atualização destaca em verde-água */
+.update-btn:hover {
+    background: rgba(20, 184, 166, 0.15);
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+/* Layout da lista de cartões de histórico (empilhamento vertical) */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ====== SEÇÃO DE DESCOBERTA PROATIVA ====== */
+.discovery-box {
+    margin-top: 20px;
+    border: 1px dashed rgba(59, 130, 246, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Linha de filtros da busca proativa */
+.discovery-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+}
+
+.filter-select,
+.filter-input {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+    border-color: var(--accent-primary);
+}
+
+.filter-select {
+    min-width: 160px;
+}
+
+.filter-input {
+    width: 130px;
+}
+
+.filter-tema {
+    width: 240px;
+}
+
+.discovery-btn {
+    width: 280px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-teal));
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.discovery-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+/* Grade de resultados de descoberta */
+.discovery-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 10px;
+}
+
+/* Card de sugestão individual */
+.discovery-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: var(--transition-fast);
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.discovery-card:hover {
+    border-color: var(--accent-primary);
+    transform: scale(1.02);
+}
+
+.discovery-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.discovery-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.discovery-title h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.discovery-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--warning);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.discovery-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 3.5em;
+}
+
+.discovery-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.discovery-lang {
+    font-size: 0.75rem;
+    color: var(--accent-teal);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.discovery-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mini-btn {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid var(--accent-primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.mini-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.icon-link {
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+}
+
+.icon-link:hover {
+    color: var(--accent-primary);
+}
+
+/* Ajuste micro-texto */
+.micro-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* CARTÃO DE ITEM NO HISTÓRICO */
+.history-card {
+    /* Efeito de vidro e bordas arredondadas de 16px */
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    /* Padding generoso e animação de entrada com atraso configurável */
+    padding: 24px;
+    transition: var(--transition-fast);
+    animation: fadeInUp 0.4s ease-out forwards;
+    /* Fim do estilo history-card */
+}
+
+/* Leve destaque de borda e movimentação no hover do cartão */
+.history-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Cabeçalho do cartão de histórico alinhando título e botão de deletar */
+.history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+/* Título e link do repositório no histórico */
+.history-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Nome do repositório/skill em tamanho médio */
+.history-card-title h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+/* Link original do GitHub com estilo discreto */
+.history-card-title a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+/* Sublinhado no link GitHub ao passar o mouse */
+.history-card-title a:hover {
+    text-decoration: underline;
+}
+
+/* Área de botões de controle do cartão (deletar, etc) */
+.history-card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Botão de reavaliação individual */
+.reanalyze-btn svg {
+    background: transparent;
+    fill: none;
+}
+
+.reanalyze-btn:hover {
+    background: rgba(96, 165, 250, 0.12);
+    border-color: #60a5fa;
+}
+
+.reanalyze-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Botão de exclusão (Lixeira) */
+.delete-btn {
+    /* Fundo limpo com borda avermelhada transparente */
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+    /* Dimensões reduzidas e cursor de ponteiro */
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    /* Alinha o ícone feather ao centro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Transição rápida para feeback de clique */
+    transition: var(--transition-fast);
+    /* Fim do estilo delete-btn */
+}
+
+/* Feedback visual agressivo para ação destrutiva de deleção */
+.delete-btn:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+}
+
+/* Grid de informações compactas dentro do cartão de histórico */
+.history-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Rótulo (Label) descritivo para cada campo de histórico */
+.history-field label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Texto de valor do campo no histórico */
+.history-field p {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Rodapé sutil do cartão com data ou informações adicionais */
+.history-card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Campo destacado de últimas atualizações */
+.history-field--updates {
+    grid-column: 1 / -1;
+    background: rgba(20, 184, 166, 0.07);
+    border-left: 3px solid var(--accent-teal);
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.history-field--updates label {
+    color: var(--accent-teal);
+}
+
+/* Banner de notificação de repositórios atualizados.
+   Etapa 4 (frontend#19): sticky (no fluxo do documento) em vez de fixed — fixo no
+   topo, largura total e z-index 9999, ele cobria os controles do servidor do
+   cabeçalho (tarefas ativas, reiniciar, desligar) até ser fechado. Sticky empurra
+   a página para baixo e continua visível ao rolar. */
+.updates-banner {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: linear-gradient(90deg, rgba(20, 184, 166, 0.95), rgba(59, 130, 246, 0.95));
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    animation: slideDown 0.3s ease;
+}
+
+.updates-banner i {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.updates-banner span {
+    flex: 1;
+}
+
+.banner-close {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.8;
+    padding: 0;
+    display: flex;
+}
+
+.banner-close:hover {
+    opacity: 1;
+}
+
+/* Sprint 50 (Bloco B): banner de atualizacoes em lista com decisao por item. */
+.updates-banner--list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+.updates-banner__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.updates-banner__head strong { flex: 1; }
+.updates-banner__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.update-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+.update-item__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.update-item__actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.mini-btn--accept {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+}
+.mini-btn--accept:hover { background: #10b981; }
+.mini-btn--decline {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.update-ok {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d1fae5;
+}
+/* Etapa 4 (frontend#16): motivo de um aceitar/dispensar que falhou (a linha fica). */
+.update-item__erro {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fee2e2;
+    background: rgba(220, 38, 38, 0.35);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ESTADO VAZIO (EMPTY STATE) */
+/* Estiliza a mensagem quando não há itens carregados nas listas */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+
+/* Ícone grande e opaco indicando ausência de dados */
+.empty-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+
+/* TAGS DE SKILL (COMPONENTES DE IA) */
+/* Tag visual indicando a qual projeto original uma skill pertence */
+.skill-project-tag {
+    /* Estilo em linha com preenchimento roxo suave */
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--accent-purple);
+    /* Borda e arredondamento estilo pílula */
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 99px;
+    /* Margem superior para separar de outros elementos */
+    margin-top: 4px;
+    /* Fim do estilo skill-project-tag */
+}
+
+/* Alinhamento de múltiplos botões na aba de skills */
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Destaque azul para o botão de varredura (Scan) */
+.scan-btn:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* ====== RODAPÉ (FOOTER) ====== */
+/* Rodapé fixo na base com informações de segurança e ambiente local */
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 40px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Destaque colorido para termos importantes no rodapé (Ollama / D:\Projetos) */
+.highlight-text {
+    color: var(--accent-teal);
+    font-family: monospace;
+    background: rgba(20, 184, 166, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* ====== UTILITÁRIOS E ANIMAÇÕES GLOBAIS ====== */
+/* Classe utilitária para esconder elementos dinamicamente */
+.hidden {
+    display: none !important;
+}
+
+/* Análise simples de opacidade (0 a 1) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Animação de entrada vindo de cima com fade-in */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de entrada vindo de baixo com fade-in */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Configuração para aplicar animação de subida a elementos carregados via JS */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+/* Classes de atraso para cascata visual de elementos (delay cascade) */
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+/* ====== CONSULTAS DE MÍDIA (RESPONSIVIDADE) ====== */
+/* Ajustes para telas menores que 768px (Tablets e Celulares) */
+@media (max-width: 768px) {
+
+    /* Empilha colunas da grade do dashboard e cartões de histórico verticalmente */
+    .dashboard-grid,
+    .history-card-body {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduz o tamanho do título principal em telas pequenas */
+    h1 {
+        font-size: 2rem;
+    }
+
+    /* Transforma a barra de busca em layout vertical */
+    .search-box {
+        flex-direction: column;
+        border-radius: 16px;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    /* Botão principal ocupa largura total e fica mais alto para toque */
+    .primary-btn {
+        padding: 15px;
+        justify-content: center;
+        border-radius: 8px;
+    }
+
+    /* Reduz espaçamento interno dos inputs */
+    .input-wrapper {
+        padding: 0 10px;
+    }
+
+    /* Botões de abas empilhados verticalmente */
+    .tabs-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Ferramentas do histórico em coluna com alinhamento esticado */
+    .history-toolbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    /* Fim da responsividade */
+}
+
+/* ====== BARRA DE PROGRESSO (LOADING) ====== */
+/* Container principal do estado de carregamento */
+.loading-container {
+    text-align: center;
+    padding: 40px;
+    margin: 0 auto 30px;
+    max-width: 600px;
+}
+
+/* Wrapper dinâmico das barras */
+.progress-wrapper {
+    margin-bottom: 20px;
+}
+
+/* Trilha (fundo) da barra de progresso */
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 12px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Preenchimento ativo e animado da barra */
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
+    border-radius: 99px;
+    transition: width 0.4s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho que percorre a barra */
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+    animation: shimmer 2s infinite;
+    transform: skewX(-20deg);
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) skewX(-20deg);
+    }
+
+    100% {
+        transform: translateX(200%) skewX(-20deg);
+    }
+}
+
+/* Div de estatísticas em linha sob a barra */
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: monospace;
+}
+
+/* Cores do percentual (destacada) e ETA (discreta) */
+.progress-stat-value {
+    color: var(--accent-teal);
+}
+
+.progress-stat-eta {
+    color: var(--text-secondary);
+}
+
+/* Texto auxiliar do loading */
+.loading-text {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-top: 10px;
+}
+
+/* ══════ Busca Direcionada ══════ */
+.directed-search-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.search-textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.2s;
+}
+
+.search-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.filter-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.filter-group-ds {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.filter-group-ds label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 1rem 0;
+    line-height: 1.5;
+}
+
+.full-width-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* O roadmap-box REUSA `.search-box`, que é `display:flex` em LINHA (feito para a
+   barra de busca: input + botão lado a lado). Mas o conteúdo do roadmap é
+   VERTICAL (título → descrição → botão → "OU" → ...). Forçamos COLUNA aqui para
+   o conteúdo empilhar em vez de ser espremido numa linha só no desktop. */
+.roadmap-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 16px;   /* painel, não a pílula 99px da barra de busca */
+    max-width: 760px;
+}
+
+/* CTA em pílula compacta e centralizada — "Processar Roadmaps" e "Fazer
+   Sugestões". `inline-flex` dimensiona o botão pelo CONTEÚDO (não estica até a
+   altura do flex-container, que era a causa do "squircle" gigante). */
+.cta-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    align-self: center;     /* não estica na largura do container */
+    width: auto;
+    max-width: 100%;
+    margin: 10px auto 0;
+    padding: 14px 32px;
+    border: none;           /* limpa a borda default herdada por .secondary-btn */
+    border-radius: 99px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+/* ====== SELOS DE FONTE (GITHUB VS HUGGING FACE) ====== */
+.source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-github {
+    background: #24292e;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-huggingface {
+    background: #ffbd2e;
+    color: #000;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.discovery-type-tag {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 6px;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Sprint 25 (Bloco 1): toggle "Gerar Engenharia Reversa completa"
+   ════════════════════════════════════════════════════════════════════ */
+
+.reversa-toggle-wrapper {
+    margin: 16px 0;
+    padding: 0 4px;
+}
+
+.reversa-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.reversa-toggle:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.reversa-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.reversa-toggle-track {
+    flex-shrink: 0;
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    position: relative;
+    transition: background 0.25s ease;
+    margin-top: 2px;
+}
+
+.reversa-toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: #ddd;
+    border-radius: 50%;
+    transition: transform 0.25s ease, background 0.25s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.reversa-toggle input[type="checkbox"]:checked + .reversa-toggle-track {
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+}
+
+.reversa-toggle input[type="checkbox"]:checked + .reversa-toggle-track .reversa-toggle-thumb {
+    transform: translateX(20px);
+    background: #fff;
+}
+
+.reversa-toggle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.reversa-toggle-label i {
+    display: inline-block;
+    vertical-align: middle;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+}
+
+.reversa-toggle-label strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.reversa-toggle-label small {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+}
+
+.reversa-toggle-label small em {
+    color: rgba(251, 191, 36, 0.9);
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Sprint 25 (Bloco 2): tab Busca cross-repo
+   ════════════════════════════════════════════════════════════════════ */
+
+.search-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.search-regex-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 15px;
+}
+
+.search-regex-input:focus {
+    outline: none;
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.search-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.fonte-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fonte-checkbox:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.fonte-checkbox input[type="checkbox"] {
+    accent-color: #8b5cf6;
+}
+
+.search-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search-meta .elapsed-badge {
+    font-family: 'Consolas', monospace;
+    color: #4ade80;
+}
+
+.search-hits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-hit-card {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+}
+
+.search-hit-card .hit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.search-hit-card .hit-repo {
+    font-weight: 600;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+.search-hit-card a.hit-repo:hover { text-decoration: underline; }
+
+.search-hit-card .hit-location {
+    font-family: 'Consolas', monospace;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+}
+
+.search-hit-card .hit-snippet {
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.fonte-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fonte-pill.github { background: rgba(64, 64, 255, 0.18); color: #93c5fd; }
+.fonte-pill.huggingface { background: rgba(251, 146, 60, 0.18); color: #fdba74; }
+.fonte-pill.local { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+.fonte-pill.unknown { background: rgba(160, 160, 160, 0.18); color: #aaa; }
+
+/* Sprint 44: badge de status (Eng. Reversa vs Escaneado) na busca unificada */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.status-badge i { width: 12px; height: 12px; }
+.status-badge.status-reversa { background: rgba(168, 85, 247, 0.20); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+.status-badge.status-escaneado { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.30); }
+
+.search-hit-card .hit-blueprint {
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(168, 85, 247, 0.35);
+}
+.search-hit-card .hit-blueprint .hit-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+/* Sprint 45: "por que serve" (motivo do LLM) + badge de relevância */
+.search-hit-card .hit-motivo {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.08);
+    border-left: 2px solid rgba(34, 197, 94, 0.45);
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+.rel-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.30);
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Fila de Engenharia Reversa a partir da Busca
+   ════════════════════════════════════════════════════════════════════ */
+.search-hit-card .hit-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+.re-queue-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+    cursor: pointer; border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
+    background: rgba(124, 92, 255, 0.16); border-color: rgba(124, 92, 255, 0.35); color: #c4b5fd;
+}
+.re-queue-btn i { width: 13px; height: 13px; }
+.re-queue-btn:hover:not(:disabled) { background: rgba(124, 92, 255, 0.28); }
+.re-queue-btn:disabled { cursor: default; opacity: 0.9; }
+.re-queue-btn.re-reanalyze { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.32); color: #fcd34d; }
+.re-queue-btn.re-reanalyze:hover:not(:disabled) { background: rgba(251, 191, 36, 0.24); }
+.re-queue-btn.re-queued { background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.38); color: #5eead4; }
+.re-queue-btn.re-queued:hover:not(:disabled) { background: rgba(45, 212, 191, 0.26); }
+.re-queue-btn.re-running { background: rgba(59, 130, 246, 0.18); border-color: rgba(59, 130, 246, 0.40); color: #93c5fd; }
+.re-queue-btn.re-running i { animation: rqbSpin 1s linear infinite; }
+.re-queue-btn.re-done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #86efac; }
+.re-queue-btn.re-error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.40); color: #fca5a5; }
+.re-queue-btn.re-disabled { background: rgba(160,160,160,0.12); border-color: rgba(160,160,160,0.25); color: #9ca3af; }
+@keyframes rqbSpin { to { transform: rotate(360deg); } }
+
+.reversa-queue-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 10px 14px; margin: 4px 0 14px 0;
+    background: rgba(124, 92, 255, 0.08); border: 1px solid rgba(124, 92, 255, 0.22); border-radius: 12px;
+}
+.reversa-queue-bar .rqb-group, .reversa-queue-bar .rqb-actions { display: flex; gap: 8px; align-items: center; }
+.reversa-queue-bar .rqb-status { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 180px; }
+.rqb-count { font-size: 12px; font-weight: 700; color: #ddd6fe; white-space: nowrap; }
+.rqb-current { font-size: 11px; color: rgba(255,255,255,0.55); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rqb-progress-wrap { flex: 1 1 80px; height: 6px; background: rgba(255,255,255,0.10); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.rqb-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #7c5cff, #3b82f6); border-radius: 4px; transition: width .4s ease; }
+.rqb-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+    cursor: pointer; border: 1px solid transparent; transition: background .15s, opacity .15s, filter .15s;
+}
+.rqb-btn i { width: 14px; height: 14px; }
+.rqb-btn:disabled { cursor: default; opacity: 0.45; }
+.rqb-ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: #d1d5db; }
+.rqb-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.12); }
+.rqb-primary { background: linear-gradient(90deg, #7c5cff, #4f46e5); color: #fff; border-color: rgba(124,92,255,0.5); }
+.rqb-primary:hover:not(:disabled) { filter: brightness(1.12); }
+
+/* ════════════════════════════════════════════════════════════════════
+   Sprint 25 (Bloco 3+4): filtros e paginação no Histórico
+   ════════════════════════════════════════════════════════════════════ */
+
+.history-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0 16px 0;
+    padding: 0 4px;
+}
+
+.history-filter-pill {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    transition: all 0.15s ease;
+}
+
+.history-filter-pill:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.history-filter-pill.active {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(139, 92, 246, 0.4);
+    color: #fff;
+}
+
+.history-filter-pill .count {
+    margin-left: 6px;
+    padding: 1px 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.history-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.history-pagination button {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.history-pagination button:hover:not(:disabled) {
+    background: rgba(139, 92, 246, 0.2);
+}
+
+.history-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.history-pagination select {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* Fim do arquivo style.css */
+/* ===== Seletor de Programas Instalados (2026-06-11) ===== */
+.programs-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    max-height: 440px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.program-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.15s ease;
+}
+.program-item:hover { background: rgba(255, 255, 255, 0.07); }
+.program-kind {
+    flex: 0 0 auto;
+    min-width: 64px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #06262b;
+    background: #2dd4bf;
+}
+.program-kind.kind-electron { background: #22d3ee; }
+.program-kind.kind-dotnet { background: #34d399; }
+.program-kind.kind-java { background: #f59e0b; }
+.program-kind.kind-python_frozen { background: #38bdf8; }
+.program-kind.kind-native { background: #14b8a6; }
+.program-kind.kind-desconhecido { background: #64748b; color: #e2e8f0; }
+.program-info { flex: 1 1 auto; min-width: 0; }
+.program-name {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.program-meta { font-size: 12px; opacity: 0.7; }
+.program-path {
+    font-size: 11px;
+    opacity: 0.5;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.program-re-btn {
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+.program-re-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Painel do seletor de programas: layout VERTICAL (nao a pilula .search-box) */
+.installed-programs-panel {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 18px 22px;
+    border-radius: 16px;
+    text-align: left;
+}
+.installed-programs-panel .toolbar-info { margin-bottom: 4px; }
+.installed-programs-panel .section-subtitle { margin: 0 0 4px; }
+.installed-programs-panel .full-width-btn { margin-top: 10px; width: 100%; }
+.installed-programs-panel .input-wrapper {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 14px;
+}
+/* Selo 'Store' para apps MSIX/Microsoft Store na lista */
+.program-store {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+/* === Escala global do app (iteracao 1 - ajustavel via --app-scale) ===
+   A pagina foi desenhada para viewports menores; em telas grandes/alta-DPI o
+   conteudo fica pequeno (usuario precisava de 200% de zoom). zoom no .container
+   replica o zoom do navegador (suportado em Chromium/Edge). So em telas grandes. */
+:root { --app-scale: 1.3; }
+@media (min-width: 1400px) {
+    .container { zoom: var(--app-scale); }
+}
+/* Sprint 59 — cronômetro de vida da fila de Reversa (sinal de vida visual) */
+.rqb-current { white-space: normal; }                 /* deixa a fase completa aparecer (sem cortar) */
+.rqb-elapsed { font-family: ui-monospace, Consolas, monospace; color: #a78bfa; font-weight: 700; }
+.rqb-msg { color: rgba(255,255,255,0.72); }
+
+/* ====== PAINEL: CUSTO COMPUTACIONAL NO DISPOSITIVO (aba Nova Análise) ======
+   KPI row de 4 stat tiles (RAM, VRAM, tokens/s, impacto) + detalhes recolhíveis.
+   Cor só onde carrega significado: medidor (severidade), sparkline (valor atual
+   em destaque) e ícone de status; os textos ficam sempre nas cores de texto. */
+.device-panel {
+    max-width: 800px;
+    margin: 0 auto 24px;
+    padding: 16px 18px;
+    position: relative;
+    z-index: 10;
+}
+.device-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.device-panel-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.device-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+.device-updated {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.device-panel.stale .device-kpis { opacity: 0.55; }
+.device-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+.device-live::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    animation: devicePulse 1.4s ease-in-out infinite;
+}
+@keyframes devicePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+.device-details-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.device-details-btn:hover { background: rgba(255, 255, 255, 0.09); }
+.device-details-btn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.device-details-btn svg { width: 14px; height: 14px; transition: transform var(--transition-fast); }
+.device-details-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.device-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    transition: opacity var(--transition-fast);
+}
+.device-kpi {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.device-kpi-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.device-kpi-value {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+.device-kpi-value small {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.device-kpi-sub {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    /* Sem line-clamp: o texto aparece inteiro e a fileira de cards cresce junto.
+       O overflow-wrap quebra palavras longas (nomes de modelo) em vez de vazar. */
+    overflow-wrap: anywhere;
+}
+
+/* Medidor: o preenchimento carrega a severidade; o trilho é um tom claro do mesmo azul. */
+.device-meter {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.18);
+    overflow: hidden;
+}
+.device-meter span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--accent-primary);
+    transition: width var(--transition-smooth), background var(--transition-fast);
+}
+.device-meter.nivel-moderado { background: rgba(245, 158, 11, 0.18); }
+.device-meter.nivel-moderado span { background: var(--warning); }
+.device-meter.nivel-alto { background: rgba(239, 68, 68, 0.18); }
+.device-meter.nivel-alto span { background: var(--danger); }
+
+/* Sparkline de tokens/s: série em cinza, ponto atual no azul de destaque. */
+.device-spark { height: 28px; }
+.device-spark svg { display: block; width: 100%; height: 28px; overflow: visible; }
+.device-spark .linha { fill: none; stroke: rgba(148, 163, 184, 0.7); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.device-spark .atual { fill: var(--accent-primary); stroke: #1e293b; stroke-width: 2; }
+.device-spark .alvo { fill: transparent; }
+
+/* Status do impacto: ícone colorido + rótulo em cor de texto (nunca só a cor). */
+.device-status svg { width: 20px; height: 20px; flex-shrink: 0; }
+.device-status.nivel-baixo svg { color: var(--success); }
+.device-status.nivel-moderado svg { color: var(--warning); }
+.device-status.nivel-alto svg { color: var(--danger); }
+
+.device-details {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--glass-border);
+    display: grid;
+    /* minmax(0, 1fr): as tabelas largas rolam dentro do painel em vez de alargar a página. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.device-section { min-width: 0; }
+.device-section h3 {
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.device-reasons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+.device-reasons li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.device-reasons li svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+.device-reasons li.nivel-baixo svg { color: var(--success); }
+.device-reasons li.nivel-moderado svg { color: var(--warning); }
+.device-reasons li.nivel-alto svg { color: var(--danger); }
+.device-facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 6px 24px;
+    font-size: 0.82rem;
+}
+.device-facts div { display: flex; justify-content: space-between; gap: 10px; }
+.device-facts dt { color: var(--text-secondary); }
+.device-facts dd { margin: 0; color: var(--text-primary); font-weight: 500; text-align: right; }
+.device-table-wrap { overflow-x: auto; }
+.device-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+.device-table th,
+.device-table td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    white-space: nowrap;
+}
+.device-table th { color: var(--text-secondary); font-weight: 500; }
+.device-table td { color: var(--text-primary); }
+.device-table td.num,
+.device-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.device-empty { font-size: 0.82rem; color: var(--text-secondary); margin: 0; }
+.device-note { margin: 0; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; }
+
+@media (max-width: 700px) {
+    .device-panel { padding: 14px; }
+    .device-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+    .device-kpis { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .device-live::before { animation: none; }
+    .device-meter span { transition: none; }
+}
+
+/* ════════ Aba Conexões: onde a inferência roda, chaves do OpenRouter, host local e nuvem ════════ */
+.conexoes-painel {
+    padding: 22px 24px;
+    margin-bottom: 18px;
+}
+
+.conexoes-painel h2,
+.conexoes-painel h3 {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.conexoes-painel h3 svg {
+    width: 18px;
+    height: 18px;
+}
+
+.conexoes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.conexoes-ajuda {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.conexoes-status {
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;  /* nome longo sem espaço ou URL de IPv6 não alargam a tela */
+}
+
+.conexoes-status.ok,
+.conexoes-resultado.ok {
+    color: var(--success);
+}
+
+.conexoes-status.erro,
+.conexoes-resultado.erro {
+    color: var(--danger);
+}
+
+.conexoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.conexoes-vazio {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.conexao-item {
+    padding: 12px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.conexao-item.em-uso {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: var(--success-bg);
+}
+
+.conexao-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.conexao-principal {
+    min-width: 0;
+    flex: 1 1 260px;
+}
+
+.conexao-nome {
+    word-break: break-word;
+}
+
+.conexao-valor {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    word-break: break-all;
+    margin-top: 2px;
+}
+
+.conexao-datas {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.conexao-selo {
+    display: inline-block;
+    padding: 1px 8px;
+    margin-left: 4px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    vertical-align: middle;
+}
+
+.conexao-selo.em-uso {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.conexao-acoes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.conexao-acoes .action-btn,
+.conexoes-form .action-btn,
+.conexoes-cabecalho .action-btn,
+.conexoes-form .primary-btn,
+.conexao-edicao .primary-btn,
+.conexao-edicao .action-btn {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.conexao-acoes .conexao-apagar:hover {
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.conexao-edicao,
+.conexoes-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.conexao-edicao {
+    margin-top: 10px;
+}
+
+.conexao-edicao .search-regex-input,
+.conexoes-form .search-regex-input {
+    flex: 1 1 220px;
+    width: auto;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+}
+
+.conexoes-resultado {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.conexoes-resultado:empty {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .conexoes-painel {
+        padding: 16px;
+    }
+
+    .conexao-acoes {
+        width: 100%;
+    }
+}
+
+/* Os checkboxes da aba herdavam a regra global de input (width 100%, padding 15px). */
+.conexoes-painel input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    flex: none;
+}
+
+.conexoes-form .fonte-checkbox,
+.conexoes-nuvem {
+    white-space: nowrap;
+}
+
+.conexoes-nuvem {
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.conexoes-resultado.aviso {
+    color: var(--warning);
+}
+
+/* Aviso do painel "Host local" (endereço de outra máquina): logo abaixo da ajuda. */
+.conexoes-local-aviso {
+    margin: -8px 0 12px;
+}
+
+/* Os rádios da aba e da janela também herdavam a regra global de input
+   (width 100%, padding 15px e sem contorno de foco). */
+.conexoes-painel input[type="radio"],
+.tailscale-dialog input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+    flex: none;
+    accent-color: var(--accent-purple);
+    cursor: pointer;
+}
+
+.conexoes-painel input[type="radio"]:focus-visible,
+.tailscale-dialog input[type="radio"]:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Rádios, setas do campo de porta e barra de rolagem nativos no tema escuro. */
+.conexoes-modo,
+.tailscale-dialog {
+    color-scheme: dark;
+}
+
+/* "Onde a inferência roda": as duas opções viram cartões clicáveis. */
+.conexoes-modo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 10px;
+    margin: 10px 0 12px;
+}
+
+.conexoes-opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.conexoes-opcao:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.conexoes-opcao:has(input:checked) {
+    border-color: rgba(139, 92, 246, 0.6);
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.conexoes-opcao input[type="radio"] {
+    margin-top: 3px;
+}
+
+.conexoes-opcao-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.conexoes-opcao-nome {
+    font-weight: 600;
+}
+
+.conexoes-opcao-ajuda {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.conexoes-em-uso {
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.conexoes-subtitulo {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* ════════ Janela "Host remoto pela Tailscale" (dialog nativo) ════════ */
+/* 16 px de margem em cada lado em qualquer largura; o conteúdo rola dentro da
+   janela e o rodapé, com a mensagem e os botões, fica sempre à vista. */
+.tailscale-dialog {
+    width: min(880px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    box-shadow: var(--glass-shadow);
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* O rodapé fixo cobre o fim da área visível: sem esta folga, o foco num
+       campo com erro (ou numa linha nova) podia parar atrás dele. */
+    scroll-padding-bottom: 11rem;
+}
+
+.tailscale-dialog[open] {
+    animation: tailscaleEntrar 0.18s ease-out;
+}
+
+@keyframes tailscaleEntrar {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.tailscale-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(3px);
+}
+
+.tailscale-form {
+    padding: 22px 24px 0;
+}
+
+.tailscale-titulo {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+.tailscale-ajuda {
+    display: grid;
+    gap: 4px;
+    margin: 0 0 18px;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.tailscale-dialog code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(20, 184, 166, 0.1);
+    color: var(--accent-teal);
+    font-size: 0.85em;
+    word-break: break-word;
+}
+
+.tailscale-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tailscale-campo label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.tailscale-este {
+    margin-bottom: 18px;
+}
+
+/* O conteúdo editável da janela fica num fieldset, travado (disabled) durante
+   o salvamento. Sem a borda e o recuo do fieldset; o min-width dele
+   (min-content) alargaria a janela em telas estreitas. */
+.tailscale-campos {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    transition: opacity 0.15s;
+}
+
+/* Esmaece só depois de um instante: um salvamento rápido não pisca a tela. */
+.tailscale-campos:disabled {
+    opacity: 0.6;
+    transition-delay: 0.2s;
+}
+
+/* Dentro do fieldset travado, quem esmaece é ele: os botões não esmaecem de novo. */
+.tailscale-campos:disabled .action-btn:disabled {
+    opacity: 1;
+}
+
+.tailscale-dica {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.tailscale-subtitulo {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+}
+
+.tailscale-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tailscale-dispositivo {
+    padding: 12px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tailscale-dispositivo:has([data-campo="ativo"]:checked) {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: var(--success-bg);
+}
+
+.tailscale-dispositivo.tem-erro {
+    border-color: rgba(239, 68, 68, 0.6);
+}
+
+.tailscale-dispositivo-topo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 8px;
+}
+
+.tailscale-dispositivo-titulo {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.tailscale-usar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.tailscale-dispositivo-campos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 10px;
+}
+
+.tailscale-campo-nome {
+    flex: 1 1 160px;
+}
+
+.tailscale-campo-endereco {
+    flex: 2 1 220px;
+}
+
+.tailscale-campo-porta {
+    flex: 0 0 6.5rem;
+}
+
+.tailscale-dispositivo-acoes {
+    display: flex;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.tailscale-dialog .search-regex-input {
+    padding: 9px 12px;
+    font-size: 0.88rem;
+}
+
+.tailscale-dialog .search-regex-input:focus-visible {
+    border-color: rgba(139, 92, 246, 0.7);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+}
+
+.tailscale-dialog .search-regex-input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.tailscale-dialog .action-btn,
+.tailscale-dialog .primary-btn {
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 0.88rem;
+    justify-content: center;
+}
+
+.tailscale-dialog .action-btn:focus-visible,
+.tailscale-dialog .primary-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.tailscale-dialog .tailscale-remover:hover {
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.tailscale-dialog [aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* A linha de resultado é uma região viva: fica no lugar mesmo vazia. */
+.tailscale-resultado {
+    margin-top: 8px;
+    word-break: break-word;
+}
+
+.tailscale-resultado:empty {
+    display: block;
+    margin: 0;
+}
+
+.tailscale-rodape {
+    position: sticky;
+    bottom: 0;
+    margin: 16px -24px 0;
+    padding: 12px 24px 18px;
+    border-top: 1px solid var(--glass-border);
+    background: var(--bg-dark);
+}
+
+.tailscale-status {
+    word-break: break-word;
+}
+
+.tailscale-status:empty {
+    min-height: 0;
+}
+
+.tailscale-status:not(:empty) {
+    margin-bottom: 10px;
+}
+
+.tailscale-rodape-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 520px) {
+    .tailscale-form {
+        padding: 16px 14px 0;
+    }
+
+    .tailscale-rodape {
+        margin: 14px -14px 0;
+        padding: 12px 14px 16px;
+    }
+
+    .tailscale-dispositivo {
+        padding: 10px;
+    }
+
+    .tailscale-campo-nome,
+    .tailscale-campo-endereco {
+        flex-basis: 100%;
+    }
+
+    .tailscale-dialog .action-btn,
+    .tailscale-dialog .primary-btn {
+        padding: 8px 12px;
+    }
+
+    .tailscale-rodape-botoes > button {
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tailscale-dialog[open] {
+        animation: none;
+    }
+
+    .conexoes-opcao {
+        transition: none;
+    }
+}
+
+/* Painel "Engenharia Reversa de Programa Local": tem título, texto, campo, botão
+   e status. A .search-box é uma pílula em linha, feita para campo + botão; aqui
+   os itens ficam empilhados, para o campo do caminho ocupar a largura toda. */
+#localReversaPanel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+#localReversaPanel .input-wrapper {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 14px;
+}

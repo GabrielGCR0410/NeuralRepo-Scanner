@@ -1,0 +1,16 @@
+{
+  "agentes": [
+    {
+      "fase": "<int>",
+      "nome": "<str>",
+      "papel": "<str>",
+      "saida_principal": "<str>"
+    }
+  ],
+  "doc_levels": {
+    "blueprint_only": "<str>",
+    "completo": "<str>",
+    "detalhado": "<str>",
+    "essencial": "<str>"
+  }
+}

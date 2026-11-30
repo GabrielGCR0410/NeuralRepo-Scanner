@@ -1,0 +1,8 @@
+/* Fonte Inter servida localmente (antes vinha do Google Fonts).
+   Arquivos do pacote @fontsource/inter 5.3.0, subconjunto latino, que cobre
+   o português. Licença SIL Open Font License 1.1 (licencas/inter-OFL.txt). */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300; src: url(fonts/inter-latin-300-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format('woff2'); }

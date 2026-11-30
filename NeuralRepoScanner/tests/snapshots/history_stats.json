@@ -1,0 +1,10 @@
+{
+  "com_reversa": "<int>",
+  "por_fonte": {
+    "github": "<int>",
+    "huggingface": "<int>"
+  },
+  "sem_reversa_pendentes": "<int>",
+  "total_repositorios": "<int>",
+  "total_skills": "<int>"
+}

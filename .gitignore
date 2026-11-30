@@ -1,0 +1,202 @@
+# .gitignore — NeuralRepo Scanner
+# (*) = críticos, ausência tratada como vulnerabilidade de exposição.
+
+# ============================================================
+# Credenciais e Segredos (*)
+# ============================================================
+.env
+.env.*
+!.env.example
+*.env
+config/secrets.*
+secrets/
+credentials.json
+# Configuração feita pela interface (hosts Ollama, chave do OpenRouter) e o
+# temporário da gravação atômica.
+configuracao_local.json
+.configuracao_local.*
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.gpg
+*.asc
+*.kdbx
+.aws/
+.gcloud/
+.azure/
+.kube/config
+secrets.py
+
+# ============================================================
+# Arquivos do Sistema Operacional
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+# Atalhos do Windows: o .lnk embute o caminho ABSOLUTO da máquina que o criou
+# (ex.: C:\Users\<nome>\Desktop\...), expondo usuário e estrutura de pastas.
+# Cada instalação gera o seu; não pertence ao repositório.
+*.lnk
+
+# ============================================================
+# IDE e Editores
+# ============================================================
+.idea/
+# A pasta inteira fica fora: o settings.json costuma guardar caminhos da máquina
+# (interpretador, pastas do usuário). As exceções !.vscode/*.json que havia aqui
+# não tinham efeito, porque o Git não reinclui arquivo de pasta ignorada.
+.vscode/
+.vs/
+*.sublime-workspace
+*.sublime-project
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+.*.swp
+.nvimlog
+.history/
+
+# ============================================================
+# Pastas locais de configuração de ferramentas (*)
+# ============================================================
+.claude/
+.cursor/
+.windsurf/
+.aider*
+.continue/
+.copilot/
+.github/copilot/
+.gemini/
+.agent/
+
+# ============================================================
+# Build, Cache e Temporários
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+.nyc_output/
+coverage/
+node_modules/
+dist/
+build/
+out/
+target/
+*.log
+# Logs de startup do servidor (stdout/stderr capturados pelo launcher)
+_server_start*.log
+NeuralRepoScanner/_server_start*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+# .venv*/ cobre também o .venv-relatorio/ do gerador do relatório técnico.
+.venv*/
+venv/
+ENV/
+env/
+# Resultado do scripts/verificar_modo_local.py --saida: traz a URL de cada host.
+NeuralRepoScanner/verificacao*.json
+
+# ============================================================
+# Dados e Backups (*)
+# ============================================================
+*.sql
+*.dump
+*.bak
+*.backup
+dump/
+backups/
+snapshots/
+# Os golden files da suíte (formato das respostas da API, sem dados) são
+# versionados: sem eles, o teste grava um gabarito novo e nunca acusa regressão.
+!NeuralRepoScanner/tests/snapshots/
+fixtures/production*
+fixtures/real*
+test-data/real*
+*.sqlite
+*.sqlite3
+*.db
+# Arquivos auxiliares do SQLite: guardam páginas do banco (o histórico).
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.bak*
+exports/
+_workspaces/
+
+# ============================================================
+# Documentos de planejamento local
+# ============================================================
+Sprints_v*
+Roadmap_de_Necessidades_*
+Radar_de_Reaproveitamento_*
+# O portfólio de demonstração precisa desses arquivos versionados: sem eles,
+# um clone novo não demonstra Roadmaps e Radares, e os testes de ponta a ponta
+# dos brokers falham (FileNotFoundError).
+!Projetos_Demo/*/Roadmap_de_Necessidades_*
+!Projetos_Demo/*/Radar_de_Reaproveitamento_*
+context_handoff.md
+_reversa_sdd/
+
+# ============================================================
+# Arquivos equivalentes
+# ============================================================
+# .dockerignore: gerenciado em NeuralRepoScanner/.dockerignore (Sprint 40.1)
+
+# ============================================================
+# Binários de terceiros (ferramentas de engenharia reversa)
+# ============================================================
+# ~3 GB (Ghidra, JDKs, .NET SDK, ILSpy, CFR, wakaru, webcrack, humanify) com
+# arquivos acima do limite de 100 MB do GitHub. Ficam só no disco; o README
+# (seção "Ferramentas de engenharia reversa (opcionais)") explica como obtê-los.
+# Caminhos configurados no .env.
+Ferramentas_RE/
+.hypothesis/
+
+# ============================================================
+# Material de trabalho local (planos, relatórios, saídas de teste)
+# ============================================================
+# Planejamento vive em issues/boards; estes arquivos ficam só no disco.
+Planos_Ativos/
+NeuralRepoScanner/Planos_Ativos/
+_iteracoes_backup/
+Referencias/
+
+# ============================================================
+# Pesos de modelos de linguagem
+# ============================================================
+# Cópias locais dos modelos do benchmark de quantização (Llama 3.1 8B em
+# Q4_K_M e Q8_0, ~13,5 GB), muito acima do limite de 100 MB do GitHub. Ficam
+# só no disco; docs/benchmark-quantizacao/README.md explica como baixá-los.
+Modelos_IA/
+*.gguf

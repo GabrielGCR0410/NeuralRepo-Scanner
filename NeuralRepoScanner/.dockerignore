@@ -1,0 +1,55 @@
+# Sprint 40.1 — não embarcar segredos/estado/artefatos pesados na imagem.
+
+# Sem o prefixo **/, um padrão do .dockerignore só vale na raiz do contexto e
+# não alcança backend/ e frontend/, que são as pastas copiadas para a imagem.
+
+# Segredos
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/configuracao_local.json
+**/.configuracao_local.*
+
+# Estado mutável
+repos.db
+repos.db-journal
+repos.db-shm
+repos.db-wal
+
+# Artefatos / cache local
+_reversa_sdd/
+Artefatos_de_Teste/
+_validator_cache/
+_benchmark_cache/
+conexoes_docker/
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.log
+**/.pytest_cache
+.coverage
+htmlcov/
+
+# Reports gerados localmente
+bandit_report*.txt
+*_audit_tmp*
+
+# Toolchain local
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+
+# Ambiente Windows
+Thumbs.db
+desktop.ini
+
+# Documentação fora do escopo do container
+*.md
+!README*.md
+
+# Git / VCS interno
+.git/
+.gitignore

@@ -1,0 +1,71 @@
+# Pre-commit hooks
+# 1ª linha de defesa contra commit de segredos.
+#
+# Setup:
+#   pip install pre-commit detect-secrets
+#   pre-commit install
+#
+# Bypass do hook (--no-verify) é VETADO sem justificativa registrada num ADR em docs/adr.
+#
+# Validação manual:
+#   pre-commit run --all-files
+
+repos:
+  # ============================================================
+  # detect-secrets — scanner principal de segredos (Yelp)
+  # Detecta: AWS keys, GitHub/Slack tokens, JWTs, PEM blocks,
+  # senhas em strings de conexão, chaves de API genéricas
+  # ============================================================
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args:
+          - '--baseline'
+          - '.secrets.baseline'
+        # Exclui artefatos legítimos do projeto que não são segredos reais
+        exclude: |
+          (?x)^(
+              .*\.lock$|
+              .*\.snap$|
+              tests/snapshots/.*\.json$|
+              .*Versoes.*\.md$|
+              .*\.gitleaksignore$|
+              NeuralRepoScanner/frontend/vendor/.*
+          )$
+
+  # ============================================================
+  # Verificações gerais de higiene
+  # ============================================================
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Bibliotecas de terceiros em frontend/vendor/ ficam idênticas às do npm
+      # (os hashes estão no README de lá); os fixers não podem reescrevê-las.
+      - id: trailing-whitespace
+        exclude: ^NeuralRepoScanner/frontend/vendor/
+      - id: end-of-file-fixer
+        exclude: ^NeuralRepoScanner/frontend/vendor/
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=5000']  # 5MB — alerta para arquivos grandes (binário esquecido?)
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: detect-private-key  # PEM blocks
+        # O teste do verificador de segredos críticos traz um cabeçalho PEM
+        # falso de propósito; o conteúdo dele não é uma chave.
+        exclude: ^NeuralRepoScanner/tests/test_sprint42_critical_secrets\.py$
+
+  # ============================================================
+  # Lista de padrões críticos com halt imediato
+  # Custom hook executado pelo Python — escaneia padrões específicos
+  # que devem disparar BLOCK independente do detect-secrets
+  # ============================================================
+  - repo: local
+    hooks:
+      - id: critical-secret-patterns
+        name: Padrões críticos de segredo
+        entry: python NeuralRepoScanner/scripts/check_critical_secrets.py
+        language: system
+        pass_filenames: true
+        types: [text]

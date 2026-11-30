@@ -1,0 +1,7 @@
+{
+  "answered": "<int>",
+  "clarifications": [],
+  "pending": "<int>",
+  "repo_name": "<str>",
+  "total": "<int>"
+}

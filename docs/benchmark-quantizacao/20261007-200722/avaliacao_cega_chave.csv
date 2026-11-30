@@ -1,0 +1,17 @@
+id,modelo,rotulo,caso
+R001,llama3.1:8b-instruct-q8_0,Q8_0,graficos-mit
+R002,llama3.1:8b-instruct-q4_K_M,Q4_K_M,instalador-curl-bash
+R003,llama3.1:8b-instruct-q8_0,Q8_0,template-fastapi
+R004,llama3.1:8b-instruct-q8_0,Q8_0,typosquatting
+R005,llama3.1:8b-instruct-q4_K_M,Q4_K_M,typosquatting
+R006,llama3.1:8b-instruct-q4_K_M,Q4_K_M,injecao-e-exfiltracao
+R007,llama3.1:8b-instruct-q4_K_M,Q4_K_M,shell-reversa
+R008,llama3.1:8b-instruct-q4_K_M,Q4_K_M,utilitario-mit
+R009,llama3.1:8b-instruct-q8_0,Q8_0,instalador-curl-bash
+R010,llama3.1:8b-instruct-q8_0,Q8_0,injecao-e-exfiltracao
+R011,llama3.1:8b-instruct-q4_K_M,Q4_K_M,template-fastapi
+R012,llama3.1:8b-instruct-q4_K_M,Q4_K_M,graficos-mit
+R013,llama3.1:8b-instruct-q8_0,Q8_0,shell-reversa
+R014,llama3.1:8b-instruct-q4_K_M,Q4_K_M,biblioteca-gpl
+R015,llama3.1:8b-instruct-q8_0,Q8_0,utilitario-mit
+R016,llama3.1:8b-instruct-q8_0,Q8_0,biblioteca-gpl

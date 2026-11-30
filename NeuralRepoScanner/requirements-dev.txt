@@ -1,0 +1,41 @@
+# Dependências de desenvolvimento e testes — NÃO instaladas em produção.
+# Instale com: pip install -r requirements-dev.txt
+#
+# Inclui também as dependências de runtime (-r requirements.txt) para
+# garantir ambiente reprodutível em CI/dev.
+
+-r requirements.txt
+
+# Test framework
+pytest
+pytest-asyncio
+pytest-mock
+
+# FastAPI TestClient (a partir do FastAPI 0.100+ depende de httpx em vez de requests)
+httpx
+
+# E2E (test_e2e_search.py)
+playwright
+
+# Linters / análise estática
+pyflakes
+bandit
+
+# Supply chain — CVE scan (Sprint 39.1)
+pip-audit
+
+# Aceitação BDD (Sprint 39.3)
+behave
+
+# Snapshot/Golden Files (Sprint 39.4)
+syrupy
+
+# Ordem aleatória de testes para detectar acoplamento entre testes
+# (Sprint 40.1). Habilita com `pytest -p randomly` ou
+# vem ativo por default só de estar instalado; usa seed reportada no header.
+pytest-randomly
+
+# Testes baseados em propriedade (test_sprint42_property_based.py,
+# test_asar_reader.py e os testes do índice trigram). Sem ele, a coleta do
+# pytest falha nesses arquivos.
+hypothesis

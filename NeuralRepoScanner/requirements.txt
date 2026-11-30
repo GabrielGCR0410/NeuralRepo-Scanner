@@ -1,0 +1,51 @@
+# Dependencias do NeuralRepo Scanner
+#
+# Fix 5 (auditoria de seguranca / supply chain): versoes FIXADAS com '=='.
+# Antes estavam sem pin, tornando o build NAO reprodutivel (um 'pip install'
+# futuro podia puxar versao nova e, no pior caso, uma release comprometida).
+# As versoes abaixo refletem EXATAMENTE o ambiente atual (capturado via
+# `pip freeze`), respeitando o air-gap (nenhum download foi necessario).
+#
+# Quando houver rede, recomenda-se gerar um lock COM HASHES para travar tambem
+# a integridade dos artefatos:
+#     pip install pip-tools
+#     pip-compile --generate-hashes --output-file=requirements.lock requirements.txt
+# e auditar periodicamente com: pip-audit
+
+# --- Core API ---
+fastapi==0.136.1
+uvicorn[standard]==0.47.0
+requests==2.32.5
+python-dotenv==1.0.1
+pydantic==2.12.5
+SQLAlchemy==2.0.48
+
+# --- File Parsing (Sprint 8) ---
+# NOTA: PyPDF2 esta descontinuado (sucessor: pypdf). 3.0.1 e a release final e
+# incorpora as correcoes conhecidas. Migrar para `pypdf` quando houver rede
+# (troca de import PyPDF2 -> pypdf no file_parser).
+PyPDF2==3.0.1
+python-docx==1.1.2
+python-multipart==0.0.28
+
+# --- Busca cross-repo ---
+# Motor primario do trigram_index: timeout nativo contra ReDoS. Sem ele a busca
+# cai para `re` com timeout best-effort, e os testes do indice falham.
+regex==2026.9.10
+
+# --- Testes ---
+pytest==9.0.2
+pytest-asyncio==1.3.0
+pytest-mock==3.15.1
+httpx==0.28.1  # cliente do FastAPI TestClient
+
+# --- Opcional / Comentado (preserva air-gap) ---
+# weasyprint            # PDF generation (requer libs nativas Cairo/Pango)
+# reportlab             # fallback puro Python para PDF
+# tree_sitter_languages # AST parsing avancado (requer compilacao)
+# pefile                # Analise de binarios PE (Sprint 42 D-1/D-2)
+# decompyle3            # opcional (v2 descompilador Python congelado); pode nao
+#                       # instalar em Python 3.12 — instale manualmente no venv
+#                       # se for usar. NAO e hard dep: a degradacao graciosa do
+#                       # python_decompiler ja cobre a ausencia (cai no Inventario)
+#                       # e travar isto aqui quebraria `pip install -r` no 3.12.
